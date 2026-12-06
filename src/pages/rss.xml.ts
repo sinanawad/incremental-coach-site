@@ -20,7 +20,7 @@ export async function GET(context: APIContext) {
   }));
   return rss({
     title: 'incremental.coach',
-    description: 'Engineering leadership, improved in small steps.',
+    description: 'Engineering leadership and coaching. Small improvements, made often, with patience.',
     site: context.site!,
     items: [...posts, ...excerpts].sort((a, b) => b.pubDate.valueOf() - a.pubDate.valueOf()),
     customData: '<language>en</language>',

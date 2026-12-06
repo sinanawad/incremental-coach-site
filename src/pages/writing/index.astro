@@ -6,7 +6,7 @@ const posts = await postsByDate();
 ---
 <Base title="Writing · incremental.coach" description="Posts on soft skills, coaching and technical leadership.">
   <h1 class="page-title">Writing</h1>
-  <p class="page-intro">Soft skills, coaching and the technical side of leading teams.</p>
+  <p class="page-intro">Soft skills, coaching and the technical side of leading teams, one small step at a time.</p>
   {posts.length > 0
     ? <div class="posts">{posts.map((p) => <PostRow post={p} level={2} />)}</div>
     : <p class="empty">No posts yet. The first one is on its way.</p>}
