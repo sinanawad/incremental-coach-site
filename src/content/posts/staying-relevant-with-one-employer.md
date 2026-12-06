@@ -5,7 +5,7 @@ date: 2019-12-12
 updated: 2026-12-06
 category: coaching
 tags: [career, growth, incremental-improvement]
-draft: true
+draft: false
 ---
 
 **TL;DR:** Staying with one employer for years is fine, as long as you do not become part of the office furniture. Four habits help: get out of your comfort zone, share what you know and prepare your successors, consider lateral moves, and keep asking how you serve the business goals. Small steps every day add up.
