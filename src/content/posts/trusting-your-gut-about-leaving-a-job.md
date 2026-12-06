@@ -8,7 +8,7 @@ tags: [career, decision-making, resignation]
 draft: true
 ---
 
-**TL;DR:** A gut feeling can be a good reason to leave a job, but only as the last input, not the first. Before you follow it, check four things: that you have a gut feeling worth trusting, that you have done the due diligence, that you can survive the worst case, and that you leave on good terms. Recent sources support the second and fourth; I found no recent research on the first. The worst case is harder to survive in 2026 than when I first wrote this in 2019, so plan for a longer job search.
+**TL;DR:** A gut feeling can be a good reason to leave a job, but only as the last input, not the first. Before you follow it, check four things: that you have a gut feeling worth trusting, that you have done the due diligence, that you can survive the worst case, and that you leave on good terms. The worst case is harder to survive in 2026 than when I first wrote this in 2019, so plan for a longer job search.
 
 ## The email in my drafts
 
@@ -37,8 +37,6 @@ It sounds like a silly question, but bear with me.
 Everyone has that small inner voice. It is not, by itself, what you want to rely on for big decisions such as career, marriage or a house. When I was younger, emotion and ego shaped much of what I called "a gut feeling." It took years to build trust in it.
 
 Look back at the times you followed your gut. If you regret few of them, you probably have a reliable one.
-
-**In 2026: not confirmed by new research.** I found no 2024 to 2026 study that confirms or overturns this point. The main evidence is still older: Kahneman and Klein found that intuition is trustworthy only in a predictable environment where you have had a real chance to learn from feedback, and that feeling confident says nothing about being right ([Kahneman and Klein, 2009](https://pubmed.ncbi.nlm.nih.gov/19739881/)). Your track record remains the better test.
 
 ## 2. Have I done the due diligence?
 
