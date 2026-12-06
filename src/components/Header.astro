@@ -6,7 +6,7 @@ const links = [
   { href: '/about/', label: 'About' },
 ];
 const path = Astro.url.pathname;
-const current = (href: string) => path.startsWith(href) || (href === '/writing/' && path.startsWith('/tags/'));
+const current = (href: string) => path.startsWith(href) || (href === '/writing/' && (path.startsWith('/tags/') || path.startsWith('/categories/')));
 ---
 <header class="mast">
   <a class="brand" href="/" aria-label="incremental.coach home">

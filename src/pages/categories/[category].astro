@@ -1,0 +1,26 @@
+---
+import Base from '../../layouts/Base.astro';
+import PostRow from '../../components/PostRow.astro';
+import ExcerptCard from '../../components/ExcerptCard.astro';
+import { CATEGORY, postsByDate, excerptsByDate } from '../../lib/content';
+export async function getStaticPaths() {
+  const [posts, excerpts] = await Promise.all([postsByDate(), excerptsByDate()]);
+  return (Object.keys(CATEGORY) as (keyof typeof CATEGORY)[]).map((category) => ({
+    params: { category },
+    props: {
+      category,
+      posts: posts.filter((p) => p.data.category === category),
+      excerpts: excerpts.filter((e) => e.data.category === category),
+    },
+  }));
+}
+const { category, posts, excerpts } = Astro.props;
+const label = CATEGORY[category].label;
+---
+<Base title={`${label} · incremental.coach`} description={`Posts and excerpts on ${label.toLowerCase()}.`}>
+  <h1 class="page-title">{label}</h1>
+  <p class="page-intro">{posts.length} {posts.length === 1 ? 'post' : 'posts'}, {excerpts.length} {excerpts.length === 1 ? 'excerpt' : 'excerpts'}.</p>
+  {posts.length > 0 && <div class="posts">{posts.map((p) => <PostRow post={p} level={2} />)}</div>}
+  {excerpts.length > 0 && <section><div class="sh"><h2>Excerpts</h2></div><div class="exgrid">{excerpts.map((e) => <ExcerptCard excerpt={e} />)}</div></section>}
+  {posts.length + excerpts.length === 0 && <p class="empty">Nothing in this category yet.</p>}
+</Base>

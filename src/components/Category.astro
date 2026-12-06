@@ -1,6 +1,9 @@
 ---
 import { CATEGORY } from '../lib/content';
-interface Props { category: keyof typeof CATEGORY }
-const c = CATEGORY[Astro.props.category];
+interface Props { category: keyof typeof CATEGORY; link?: boolean }
+const { category, link = true } = Astro.props;
+const c = CATEGORY[category];
 ---
-<span class={`cat ${c.cls}`}>{c.label}</span>
+{link
+  ? <a class={`cat cat-link ${c.cls}`} href={`/categories/${category}/`}>{c.label}</a>
+  : <span class={`cat ${c.cls}`}>{c.label}</span>}

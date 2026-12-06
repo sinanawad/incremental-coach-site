@@ -156,3 +156,4 @@ section{margin-top:96px}
 
 /* Draft marker, shown only on preview builds (see src/lib/content.ts). */
 .draft-flag{display:inline-block;margin:0 0 14px;padding:4px 10px;border:1px solid var(--amber);border-radius:4px;color:var(--amber);font-size:13px;letter-spacing:.04em;text-transform:uppercase}
+.cat-link:hover{color:var(--text)}
