@@ -18,6 +18,7 @@ const KIND = { role: 'Role', project: 'Project', talk: 'Talk' } as const;
     <p class="standfirst">{d.summary}</p>
     <div class="meta">
       <span><b>{KIND[d.kind]}</b>{d.organisation && `, ${d.organisation}`}</span>
+      {d.stack.length > 0 && <span>{d.stack.join(' · ')}</span>}
       {d.link && <a class="link" href={d.link} rel="noopener">Visit link</a>}
     </div>
   </header>

@@ -5,9 +5,9 @@ const items = await portfolioOrdered();
 
 const KIND = { role: 'Role', project: 'Project', talk: 'Talk' } as const;
 ---
-<Base title="Work · incremental.coach" description="Roles, projects and talks.">
+<Base title="Work · incremental.coach" description="Where I have worked, what I did there, and the technologies involved.">
   <h1 class="page-title">Work</h1>
-  <p class="page-intro">Roles, projects and talks.</p>
+  <p class="page-intro">Nearly thirty years of building software and the teams that build it.</p>
   <div class="history">
     {items.map((i) => (
       <article class="role">
@@ -16,6 +16,7 @@ const KIND = { role: 'Role', project: 'Project', talk: 'Talk' } as const;
           <h2><a href={`/portfolio/${i.id}/`}>{i.data.title}</a></h2>
           <p class="org">{KIND[i.data.kind]}{i.data.organisation && `, ${i.data.organisation}`}</p>
           <p class="summary">{i.data.summary}</p>
+          {i.data.stack.length > 0 && <p class="more">{i.data.stack.join(' · ')}</p>}
         </div>
       </article>
     ))}
