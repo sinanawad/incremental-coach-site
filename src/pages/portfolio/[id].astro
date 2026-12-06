@@ -1,6 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import { render } from 'astro:content';
+import OrgLogo from '../../components/OrgLogo.astro';
 import { published, span } from '../../lib/content';
 export async function getStaticPaths() {
   const items = await published('portfolio');
@@ -17,7 +18,7 @@ const KIND = { role: 'Role', project: 'Project', talk: 'Talk' } as const;
     <h1>{d.title}</h1>
     <p class="standfirst">{d.summary}</p>
     <div class="meta">
-      <span><b>{KIND[d.kind]}</b>{d.organisation && `, ${d.organisation}`}</span>
+      <span>{d.organisation ? <OrgLogo name={d.organisation} logo={d.logo} /> : <b>{KIND[d.kind]}</b>}</span>
       {d.stack.length > 0 && <span>{d.stack.join(' · ')}</span>}
       {d.link && <a class="link" href={d.link} rel="noopener">Visit link</a>}
     </div>
