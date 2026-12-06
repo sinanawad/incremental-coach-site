@@ -15,6 +15,7 @@ const d = entry.data;
 ---
 <Base type="article" published={d.date} title={`${d.title} · incremental.coach`} description={d.description}>
   <header class="phead">
+    {d.draft && <p class="draft-flag">Draft · preview only, not published</p>}
     <Category category={d.category} />
     <h1>{d.title}</h1>
     <p class="standfirst">{d.description}</p>
@@ -33,6 +34,6 @@ const d = entry.data;
       {d.tags.length > 0 && <div><b><a href="/tags/">Tags</a></b><span class="tags">{d.tags.map((t) => <a href={`/tags/${t}/`}>{t}</a>)}</span></div>}
       <div><b>More</b><a class="link" href="/writing/">All writing</a></div>
     </aside>
-    <Comments />
+    {!d.draft && <Comments />}
   </div>
 </Base>
