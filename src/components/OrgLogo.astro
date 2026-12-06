@@ -1,15 +1,30 @@
 ---
-// Company mark (inline SVG, in the text colour) followed by the company name.
-// Logos live in src/assets/logos/<name>.svg; see SOURCES.md there. No logo = name only.
+// Company logo (inline SVG in the text colour), or the company name when there is no logo.
+// Logos live in src/assets/logos/<name>.svg; see SOURCES.md there.
 interface Props { name: string; logo?: string }
 const { name, logo } = Astro.props;
 const files = import.meta.glob<string>('../assets/logos/*.svg', { query: '?raw', import: 'default', eager: true });
 const svg = logo ? files[`../assets/logos/${logo}.svg`] : undefined;
 if (logo && !svg) throw new Error(`Logo "${logo}" not found in src/assets/logos/`);
+// Height per logo, so wordmarks of different shapes look about the same size.
+// markOnly: the logo has no company name in it, so the name is shown next to it.
+const LOOK: Record<string, { h: number; markOnly?: boolean }> = {
+  canonical: { h: 28 },
+  quickbase: { h: 20 },
+  'ge-healthcare': { h: 26 },
+  vmware: { h: 17 },
+  'econic-one': { h: 20, markOnly: true },
+};
+const look = (logo && LOOK[logo]) || { h: 20 };
 ---
-<span class="orglogo">{svg && <span class="mark" set:html={svg} />}{name}</span>
+{svg ? (
+  <span class="orglogo" title={name}>
+    <span class="mark" role="img" aria-label={name} style={`height:${look.h}px`} set:html={svg} />
+    {look.markOnly && <span aria-hidden="true">{name}</span>}
+  </span>
+) : <span class="orglogo">{name}</span>}
 <style>
-.orglogo{display:inline-flex;align-items:center;gap:8px;color:var(--soft-text);white-space:nowrap}
-.mark{display:inline-flex;width:18px;height:18px}
-.mark :global(svg){width:100%;height:100%}
+.orglogo{display:inline-flex;align-items:center;gap:10px;color:var(--soft-text);white-space:nowrap;vertical-align:middle}
+.mark{display:inline-flex}
+.mark :global(svg){height:100%;width:auto}
 </style>

@@ -1,6 +1,7 @@
 ---
 title: Director of Software Engineering
 kind: role
+logo: canonical
 organisation: Canonical
 start: 2024-06-01
 summary: Leading the Juju and JAAS software engineering group.

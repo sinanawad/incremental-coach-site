@@ -1,6 +1,7 @@
 ---
 title: Director of Engineering
 kind: role
+logo: vmware
 organisation: VMware
 start: 2012-07-01
 end: 2019-07-01

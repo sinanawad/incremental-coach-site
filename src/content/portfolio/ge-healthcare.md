@@ -1,6 +1,7 @@
 ---
 title: Principal Engineer
 kind: role
+logo: ge-healthcare
 organisation: GE Healthcare
 start: 1997-10-01
 end: 2012-05-01
