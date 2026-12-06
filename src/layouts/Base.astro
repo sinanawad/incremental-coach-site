@@ -1,0 +1,27 @@
+---
+import '../styles/tokens.css';
+
+interface Props {
+  title: string;
+  description?: string;
+}
+const { title, description = 'Engineering leadership, improved in small steps.' } = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+// Keep the temporary workers.dev address out of search engines until the Phase 6 domain move.
+const noindex = Astro.site?.hostname.endsWith('.workers.dev') ?? false;
+---
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="canonical" href={canonical} />
+    <meta name="description" content={description} />
+    {noindex && <meta name="robots" content="noindex" />}
+    <meta name="generator" content={Astro.generator} />
+    <title>{title}</title>
+  </head>
+  <body>
+    <slot />
+  </body>
+</html>

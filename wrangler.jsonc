@@ -1,0 +1,14 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  // Static-assets-only Worker: no "main" script, so every request is a free static asset request.
+  "name": "incremental-coach",
+  "compatibility_date": "2026-12-01",
+  // Free <name>.<account-subdomain>.workers.dev address. Set to false after the Phase 6 domain move.
+  "workers_dev": true,
+  "preview_urls": true,
+  "assets": {
+    "directory": "./dist",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page"
+  }
+}

@@ -1,0 +1,17 @@
+/* Design tokens from the approved v3 mockup (plan doc, "Design mockups"). */
+:root {
+  --bg: #0F1724;
+  --bg-raise: #152033;
+  --rule: #243149;
+  --text: #E6E9F0;
+  --muted: #8E98AE;
+  --amber: #F0B35A;
+  --rose: #E89AAE;
+  --sky: #86B6EC;
+  --lav: #B9A8F2;
+  --sans: system-ui, sans-serif;   /* Schibsted Grotesk arrives in Phase 2 */
+  --serif: Georgia, serif;         /* Source Serif 4 arrives in Phase 2 */
+}
+html { background: var(--bg); color: var(--text); font-family: var(--sans); }
+body { margin: 0; }
+a { color: var(--amber); }
