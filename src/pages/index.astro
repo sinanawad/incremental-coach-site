@@ -14,7 +14,7 @@ const work = (await portfolioOrdered()).slice(0, 3);
     <p class="intro">I'm Sinan, a director of software engineering. I write about feedback, coaching and the technical work behind good teams, and I keep notes on what other people have written about it.</p>
     <div class="actions">
       {posts[0] && <a class="link" href={`/writing/${posts[0].id}/`}>Read the latest post</a>}
-      <a class="quiet" href="/excerpts/">Browse excerpts</a>
+      {excerpts.length > 0 && <a class="quiet" href="/excerpts/">Browse excerpts</a>}
     </div>
     <Curve />
   </div>
