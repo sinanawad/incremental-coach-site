@@ -1,6 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import Category from '../../components/Category.astro';
+import Comments from '../../components/Comments.astro';
 import { render } from 'astro:content';
 import { published, formatDate } from '../../lib/content';
 export async function getStaticPaths() {
@@ -29,4 +30,5 @@ const s = d.source;
     <div><dt>Tags</dt><dd>{d.tags.length ? d.tags.map((t, i) => <>{i > 0 && ', '}<a href={`/tags/${t}/`}>{t}</a></>) : '—'}</dd></div>
   </dl>
   <p class="fair">Quotes are kept short and always link to the original. Read the full article for the author's argument.</p>
+  <Comments />
 </Base>

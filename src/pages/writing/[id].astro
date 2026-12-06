@@ -1,6 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import Category from '../../components/Category.astro';
+import Comments from '../../components/Comments.astro';
 import { render } from 'astro:content';
 import { published, formatDate, readingMinutes } from '../../lib/content';
 export async function getStaticPaths() {
@@ -32,5 +33,6 @@ const d = entry.data;
       {d.tags.length > 0 && <div><b><a href="/tags/">Tags</a></b><span class="tags">{d.tags.map((t) => <a href={`/tags/${t}/`}>{t}</a>)}</span></div>}
       <div><b>More</b><a class="link" href="/writing/">All writing</a></div>
     </aside>
+    <Comments />
   </div>
 </Base>
