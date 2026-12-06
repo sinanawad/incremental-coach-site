@@ -1,0 +1,21 @@
+---
+import Base from '../layouts/Base.astro';
+---
+<Base title="Colophon · incremental.coach" description="How this site is built and published.">
+  <h1 class="page-title">Colophon</h1>
+  <article class="prose narrow">
+    <p>This site is a set of Markdown files in a GitHub repository. Every commit to the main branch rebuilds and publishes it.</p>
+    <h2>How a post gets here</h2>
+    <ol>
+      <li>I write in Notion, on a phone or a laptop.</li>
+      <li>A small bot turns the page into Markdown and commits it to the repository.</li>
+      <li>Cloudflare builds the site with <a href="https://astro.build">Astro</a>. If a post's details are incomplete, the build stops and the live site stays as it was.</li>
+      <li>The new version goes live as static files on Cloudflare Workers, on the free plan.</li>
+    </ol>
+    <h2>Details</h2>
+    <ul>
+      <li>Type: Schibsted Grotesk and Source Serif 4, both self-hosted.</li>
+      <li>Subscribe with the <a href="/rss.xml">RSS feed</a>.</li>
+    </ul>
+  </article>
+</Base>

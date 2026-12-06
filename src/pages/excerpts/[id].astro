@@ -12,7 +12,7 @@ const { Content } = await render(entry);
 const d = entry.data;
 const s = d.source;
 ---
-<Base title={`${d.title} · incremental.coach`} description={d.verdict ?? `Excerpt from "${s.title}" with notes.`}>
+<Base type="article" published={d.date} title={`${d.title} · incremental.coach`} description={d.verdict ?? `Excerpt from "${s.title}" with notes.`}>
   <header class="ehead">
     <div class="cats"><span class="cat exc">Excerpt</span><Category category={d.category} /></div>
     <h1>{d.title}</h1>
