@@ -5,6 +5,7 @@ date: 2019-12-02
 updated: 2026-12-06
 category: soft-skills
 tags: [career, decision-making, resignation]
+aiEdited: true
 draft: false
 ---
 
