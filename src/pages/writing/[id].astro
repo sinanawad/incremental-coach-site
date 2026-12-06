@@ -29,8 +29,8 @@ const d = entry.data;
     </nav>
     <article class="prose"><Content /></article>
     <aside class="aside">
-      {d.tags.length > 0 && <div><b>Tags</b><span class="tags">{d.tags.map((t) => <a href={`/tags/${t}/`}>{t}</a>)}</span></div>}
-      <div><b>More</b><a class="link" href="/posts/">All writing</a></div>
+      {d.tags.length > 0 && <div><b><a href="/tags/">Tags</a></b><span class="tags">{d.tags.map((t) => <a href={`/tags/${t}/`}>{t}</a>)}</span></div>}
+      <div><b>More</b><a class="link" href="/writing/">All writing</a></div>
     </aside>
   </div>
 </Base>

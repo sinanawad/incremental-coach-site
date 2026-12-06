@@ -1,0 +1,11 @@
+---
+import Base from '../layouts/Base.astro';
+import { getEntry, render } from 'astro:content';
+const entry = await getEntry('pages', 'about');
+if (!entry) throw new Error('src/content/pages/about.md is missing');
+const { Content } = await render(entry);
+---
+<Base title={`${entry.data.title} · incremental.coach`} description={entry.data.description}>
+  <h1 class="page-title">{entry.data.title}</h1>
+  <article class="prose narrow"><Content /></article>
+</Base>

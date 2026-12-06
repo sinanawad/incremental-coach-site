@@ -20,6 +20,6 @@ const { tag, posts, excerpts } = Astro.props;
 <Base title={`Tagged ${tag} · incremental.coach`}>
   <h1 class="page-title">Tagged “{tag}”</h1>
   <p class="page-intro">{posts.length} {posts.length === 1 ? 'post' : 'posts'}, {excerpts.length} {excerpts.length === 1 ? 'excerpt' : 'excerpts'}.</p>
-  {posts.length > 0 && <div class="posts">{posts.map((p) => <PostRow post={p} />)}</div>}
+  {posts.length > 0 && <div class="posts">{posts.map((p) => <PostRow post={p} level={2} />)}</div>}
   {excerpts.length > 0 && <section><div class="sh"><h2>Excerpts</h2></div><div class="exgrid">{excerpts.map((e) => <ExcerptCard excerpt={e} />)}</div></section>}
 </Base>

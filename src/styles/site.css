@@ -52,14 +52,14 @@ section{margin-top:96px}
 .topics{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
 .topics div{padding:26px 28px 28px 0}
 .topics div+div{padding-left:28px;border-left:1px solid var(--rule)}
-.topics h3{font-size:20px;margin:10px 0 6px}
+.topics h2{font-size:20px;margin:10px 0 6px}
 .topics p{color:var(--muted);font-size:15.5px}
 
 /* Post list rows (home, /posts/, /tags/) */
 .posts{border-top:1px solid var(--rule)}
 .post{display:grid;grid-template-columns:120px 1fr 150px;gap:28px;align-items:baseline;padding:24px 0;border-bottom:1px solid var(--rule)}
-.post h3{font-size:24px;letter-spacing:-.02em}
-.post h3 a:hover{color:var(--amber)}
+.post .row-title{font-size:24px;letter-spacing:-.02em}
+.post .row-title a:hover{color:var(--amber)}
 .post p{font-family:var(--serif);color:var(--muted);font-size:17px;margin-top:6px;max-width:62ch}
 .post .cat{justify-self:end}
 
@@ -81,7 +81,7 @@ section{margin-top:96px}
 .history{border-top:1px solid var(--rule)}
 .role{display:grid;grid-template-columns:160px 1fr;gap:28px;padding:28px 0;border-bottom:1px solid var(--rule)}
 .role h2{font-size:26px;letter-spacing:-.02em}
-.role h2 a{border-bottom:1px solid rgba(240,179,90,.4)}
+
 .role .org{color:var(--muted);font-size:15px;margin-top:4px}
 .role .summary{font-family:var(--serif);font-size:18px;color:var(--soft-text);margin-top:10px;max-width:62ch}
 .role .more{font-family:var(--serif);color:var(--muted);margin-top:8px;max-width:62ch}
@@ -164,3 +164,9 @@ section{margin-top:96px}
  .source{flex-direction:column;align-items:flex-start}
  footer.foot{flex-direction:column}
 }
+.narrow{max-width:680px;margin:48px auto 0}
+.page-title+.narrow{margin:24px 0 0}
+.back{max-width:680px;margin:48px auto 0}
+.role h2 a:hover{color:var(--amber)}
+.taglist{list-style:none;display:flex;flex-wrap:wrap;gap:12px 28px;font-size:19px;border-top:1px solid var(--rule);padding-top:24px}
+.taglist a:hover{color:var(--amber)}

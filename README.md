@@ -37,4 +37,4 @@ Node 22 (see `.node-version`).
 
 Optional everywhere: `tags: [..]`, `draft: true` (never published). Schemas live in `src/content.config.ts`.
 If any file's frontmatter is wrong, `npm run build` fails, Cloudflare does not deploy, and the live site stays as it was.
-The file name becomes the URL, e.g. `posts/small-steps-compound.md` → `/posts/small-steps-compound/`.
+The file name becomes the URL, e.g. `posts/small-steps-compound.md` → `/writing/small-steps-compound/`.
