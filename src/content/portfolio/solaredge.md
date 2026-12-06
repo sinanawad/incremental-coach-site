@@ -1,6 +1,7 @@
 ---
 title: Director of Software Engineering
 kind: role
+logo: solaredge
 organisation: SolarEdge Technologies
 start: 2023-01-01
 end: 2024-06-01
