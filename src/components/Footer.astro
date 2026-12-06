@@ -9,7 +9,10 @@ const links = [
 ];
 ---
 <footer class="foot">
-  <span class="sig"><a class="me" href="/about/" title="About"><img src="/sinan.webp" width="24" height="24" alt="" />Sinan</a>, {new Date().getFullYear()}. A fraction better, every time.</span>
+  <div class="sig">
+    <span><a class="me" href="/about/" title="About"><img src="/sinan.webp" width="24" height="24" alt="" />Sinan</a>, {new Date().getFullYear()}</span>
+    <em class="motto">A fraction better, every time.</em>
+  </div>
   <nav aria-label="Footer">
     {links.map((l) => <a href={l.href}>{l.label}</a>)}
   </nav>
