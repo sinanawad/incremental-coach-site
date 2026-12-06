@@ -1,0 +1,26 @@
+---
+import Base from '../../layouts/Base.astro';
+import { postsByDate, excerptsByDate } from '../../lib/content';
+export async function getStaticPaths() {
+  const [posts, excerpts] = await Promise.all([postsByDate(), excerptsByDate()]);
+  const tags = new Set([...posts, ...excerpts].flatMap((e) => e.data.tags));
+  return [...tags].map((tag) => ({
+    params: { tag },
+    props: {
+      tag,
+      posts: posts.filter((p) => p.data.tags.includes(tag)),
+      excerpts: excerpts.filter((e) => e.data.tags.includes(tag)),
+    },
+  }));
+}
+const { tag, posts, excerpts } = Astro.props;
+---
+<Base title={`#${tag} · incremental.coach`}>
+  <main>
+    <h1>#{tag}</h1>
+    <ul>
+      {posts.map((p) => <li><a href={`/posts/${p.id}/`}>{p.data.title}</a></li>)}
+      {excerpts.map((e) => <li><a href={`/excerpts/${e.id}/`}>{e.data.title}</a> (excerpt)</li>)}
+    </ul>
+  </main>
+</Base>

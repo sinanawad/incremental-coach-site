@@ -26,3 +26,15 @@ npm run preview    # build, then serve dist/ through wrangler dev
 ```
 
 Node 22 (see `.node-version`).
+
+## Content
+
+| Folder | What | Required frontmatter |
+| --- | --- | --- |
+| `src/content/posts/` | Blog posts | `title`, `description` (≤200 chars), `date`, `category` (`soft-skills` \| `coaching` \| `technical`) |
+| `src/content/excerpts/` | Excerpts with commentary | `title`, `date`, `category`, `source.title`, `source.site`, `source.url` |
+| `src/content/portfolio/` | Roles, projects, talks | `title`, `kind` (`role` \| `project` \| `talk`), `start`, `summary` |
+
+Optional everywhere: `tags: [..]`, `draft: true` (never published). Schemas live in `src/content.config.ts`.
+If any file's frontmatter is wrong, `npm run build` fails, Cloudflare does not deploy, and the live site stays as it was.
+The file name becomes the URL, e.g. `posts/small-steps-compound.md` → `/posts/small-steps-compound/`.

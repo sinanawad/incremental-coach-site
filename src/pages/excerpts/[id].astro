@@ -1,0 +1,23 @@
+---
+import Base from '../../layouts/Base.astro';
+import { render } from 'astro:content';
+import { published, formatDate } from '../../lib/content';
+export async function getStaticPaths() {
+  const items = await published('excerpts');
+  return items.map((entry) => ({ params: { id: entry.id }, props: { entry } }));
+}
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+const s = entry.data.source;
+---
+<Base title={`${entry.data.title} · incremental.coach`}>
+  <main>
+    <article>
+      <h1>{entry.data.title}</h1>
+      <p><time datetime={entry.data.date.toISOString()}>{formatDate(entry.data.date)}</time> · {entry.data.category}</p>
+      <p>Source: <a href={s.url} rel="noopener">{s.title}</a>{s.author && ` by ${s.author}`}, {s.site}</p>
+      {entry.data.verdict && <p><strong>Verdict:</strong> {entry.data.verdict}</p>}
+      <Content />
+    </article>
+  </main>
+</Base>
