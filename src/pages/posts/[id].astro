@@ -1,0 +1,21 @@
+---
+import Base from '../../layouts/Base.astro';
+import { render } from 'astro:content';
+import { published, formatDate } from '../../lib/content';
+export async function getStaticPaths() {
+  const posts = await published('posts');
+  return posts.map((entry) => ({ params: { id: entry.id }, props: { entry } }));
+}
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+---
+<Base title={`${entry.data.title} · incremental.coach`} description={entry.data.description}>
+  <main>
+    <article>
+      <h1>{entry.data.title}</h1>
+      <p><time datetime={entry.data.date.toISOString()}>{formatDate(entry.data.date)}</time> · {entry.data.category}</p>
+      <p>{entry.data.tags.map((t) => <a href={`/tags/${t}/`}>#{t}</a>)}</p>
+      <Content />
+    </article>
+  </main>
+</Base>

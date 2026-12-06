@@ -1,0 +1,15 @@
+---
+import Base from '../../layouts/Base.astro';
+import { excerptsByDate, formatDate } from '../../lib/content';
+const items = await excerptsByDate();
+---
+<Base title="Excerpts · incremental.coach">
+  <main>
+    <h1>Excerpts</h1>
+    <ul>
+      {items.map((e) => (
+        <li><time datetime={e.data.date.toISOString()}>{formatDate(e.data.date)}</time> <a href={`/excerpts/${e.id}/`}>{e.data.title}</a> (from {e.data.source.site})</li>
+      ))}
+    </ul>
+  </main>
+</Base>

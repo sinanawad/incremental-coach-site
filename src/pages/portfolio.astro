@@ -1,0 +1,21 @@
+---
+import Base from '../layouts/Base.astro';
+import { render } from 'astro:content';
+import { portfolioOrdered } from '../lib/content';
+const items = await portfolioOrdered();
+const rendered = await Promise.all(items.map(async (i) => ({ i, Content: (await render(i)).Content })));
+const year = (d?: Date) => (d ? d.getUTCFullYear() : 'now');
+---
+<Base title="Portfolio · incremental.coach">
+  <main>
+    <h1>Portfolio</h1>
+    {rendered.map(({ i, Content }) => (
+      <section>
+        <h2>{i.data.link ? <a href={i.data.link} rel="noopener">{i.data.title}</a> : i.data.title}</h2>
+        <p>{i.data.kind}{i.data.organisation && `, ${i.data.organisation}`} · {year(i.data.start)}–{year(i.data.end)}</p>
+        <p>{i.data.summary}</p>
+        <Content />
+      </section>
+    ))}
+  </main>
+</Base>
