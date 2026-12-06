@@ -8,7 +8,7 @@ tags: [career, decision-making, resignation]
 draft: true
 ---
 
-**TL;DR:** A gut feeling can be a good reason to leave a job, but only as the last input, not the first. Before you follow it, check four things: that you have a gut feeling worth trusting, that you have done the due diligence, that you can survive the worst case, and that you leave on good terms. Research on intuition still supports the first two. The worst case is harder to survive in 2026 than when I first wrote this in 2019, so plan for a longer job search.
+**TL;DR:** A gut feeling can be a good reason to leave a job, but only as the last input, not the first. Before you follow it, check four things: that you have a gut feeling worth trusting, that you have done the due diligence, that you can survive the worst case, and that you leave on good terms. Recent sources support the second and fourth; I found no recent research on the first. The worst case is harder to survive in 2026 than when I first wrote this in 2019, so plan for a longer job search.
 
 ## The email in my drafts
 
@@ -38,7 +38,7 @@ Everyone has that small inner voice. It is not, by itself, what you want to rely
 
 Look back at the times you followed your gut. If you regret few of them, you probably have a reliable one.
 
-**In 2026: still actual.** Kahneman and Klein, who started on opposite sides of this debate, agree that intuition is trustworthy only in a predictable environment where you have had a real chance to learn from feedback ([Kahneman and Klein, 2009](https://pubmed.ncbi.nlm.nih.gov/19739881/)). They also warn that feeling confident says nothing about being right. Your track record is the better test, which is what this question asks.
+**In 2026: not confirmed by new research.** I found no 2024 to 2026 study that confirms or overturns this point. The main evidence is still older: Kahneman and Klein found that intuition is trustworthy only in a predictable environment where you have had a real chance to learn from feedback, and that feeling confident says nothing about being right ([Kahneman and Klein, 2009](https://pubmed.ncbi.nlm.nih.gov/19739881/)). Your track record remains the better test.
 
 ## 2. Have I done the due diligence?
 
@@ -46,7 +46,7 @@ I had been thinking about leaving for more than two years. I talked about it wit
 
 When you have invested that long in a relationship, do not throw it away on a whim. Take the time to think it through, but remember you are not only a brain. Your instincts and feelings are part of the decision too.
 
-**In 2026: still actual.** One addition: Klein suggests treating a gut feeling as a hypothesis to test, and running a "premortem": imagine it is a year later and the move has failed, then list why ([McKinsey Quarterly interview with Kahneman and Klein](https://www.mckinsey.com/capabilities/strategy-and-corporate-finance/our-insights/strategic-decisions-when-can-you-trust-your-gut)). If the reasons you list are ones you can handle, your gut has passed the test.
+**In 2026: still actual.** One addition: run a "premortem" before you resign. Imagine it is a year later and the move has failed, then list why. Coaches now recommend it for any decision you will live with for a while, including accepting a job ([Laurie Ruettimann, January 2026](https://laurieruettimann.com/premortem/); [Open University Business School, April 2026](https://business-school.open.ac.uk/alumni/professional-knowledge-bank/pre-mortem-mindset)). If the reasons you list are ones you can handle, your gut has passed the test.
 
 ## 3. What is the worst that can happen if I leap?
 
@@ -60,11 +60,13 @@ Can you afford to change jobs now? If not, work on it first: look for a job, sav
 
 Probably not, even if you have the urge. Leave on good terms; you may work with these people again.
 
-**In 2026: still actual.**
+**In 2026: still actual, and more so.** Rehiring former employees is growing: on Deel's platform, rehires rose from 0.1 to 0.3% of new starters about two years ago to 0.6 to 1.1% in 2026 ([Deel, July 2026](https://www.deel.com/deel-works/boomerang-employees-labor-market)). The door you close politely may open again.
 
 ## To conclude
 
 Life is too short to spend feeling you are not where you should be. Time is an asset. It matters to look in the mirror in the morning and know you are working toward what you think your potential is.
+
+**In 2026: still actual.** In a Resume Now survey reported in January 2026, 58% of respondents named staying in a bad job too long as their biggest career regret; 38% regretted quitting a job ([Fortune, January 2026](https://fortune.com/2026/01/29/job-huggers-beware-more-likely-to-regret-staying-in-a-bad-job-for-too-long-than-just-quitting-resume-now-career-research-warns/)).
 
 If you have a story about following, or ignoring, your gut at work, I would like to hear it in the comments.
 
