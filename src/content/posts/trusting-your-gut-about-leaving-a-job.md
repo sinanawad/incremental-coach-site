@@ -5,7 +5,7 @@ date: 2019-12-02
 updated: 2026-12-06
 category: soft-skills
 tags: [career, decision-making, resignation]
-draft: true
+draft: false
 ---
 
 **TL;DR:** A gut feeling can be a good reason to leave a job, but only as the last input, not the first. Before you follow it, check four things: that you have a gut feeling worth trusting, that you have done the due diligence, that you can survive the worst case, and that you leave on good terms. The worst case is harder to survive in 2026 than when I first wrote this in 2019, so plan for a longer job search.
