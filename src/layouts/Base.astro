@@ -10,6 +10,8 @@ interface Props {
   /** 'article' on posts and excerpts, 'website' elsewhere (Open Graph). */
   type?: 'website' | 'article';
   published?: Date;
+  /** Path of a plain Markdown copy of this page, if there is one (posts). */
+  markdown?: string;
 }
 const { title, description = 'Engineering leadership, improved in small steps.', type = 'website', published } = Astro.props;
 const ogImage = new URL('/og.png', Astro.site);
@@ -31,6 +33,7 @@ const noindex = Astro.site?.hostname.endsWith('.workers.dev') ?? false;
     <meta name="description" content={description} />
     <meta name="theme-color" content="#0F1724" />
     <link rel="alternate" type="application/rss+xml" title="incremental.coach" href={new URL('/rss.xml', Astro.site)} />
+    {Astro.props.markdown && <link rel="alternate" type="text/markdown" title="Markdown version" href={new URL(Astro.props.markdown, Astro.site)} />}
     <link rel="sitemap" href="/sitemap-index.xml" />
     <meta property="og:site_name" content="incremental.coach" />
     <meta property="og:type" content={type} />

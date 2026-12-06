@@ -13,7 +13,7 @@ const { Content, headings } = await render(entry);
 const toc = headings.filter((h) => h.depth === 2);
 const d = entry.data;
 ---
-<Base type="article" published={d.date} title={`${d.title} · incremental.coach`} description={d.description}>
+<Base type="article" published={d.date} markdown={`/writing/${entry.id}.md`} title={`${d.title} · incremental.coach`} description={d.description}>
   <header class="phead">
     {d.draft && <p class="draft-flag">Draft · preview only, not published</p>}
     <Category category={d.category} />
