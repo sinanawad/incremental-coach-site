@@ -12,7 +12,7 @@ const { Content, headings } = await render(entry);
 const toc = headings.filter((h) => h.depth === 2);
 const d = entry.data;
 ---
-<Base title={`${d.title} · incremental.coach`} description={d.description}>
+<Base type="article" published={d.date} title={`${d.title} · incremental.coach`} description={d.description}>
   <header class="phead">
     <Category category={d.category} />
     <h1>{d.title}</h1>

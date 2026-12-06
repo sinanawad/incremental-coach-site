@@ -1,5 +1,6 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
+import sitemap from '@astrojs/sitemap';
 
 // The site's public address lives in ONE place: DEFAULT_SITE_URL below
 // (a SITE_URL environment variable overrides it, e.g. for local testing).
@@ -13,4 +14,5 @@ export default defineConfig({
   site: SITE_URL,
   output: 'static',
   trailingSlash: 'ignore',
+  integrations: [sitemap({ filter: (page) => !page.includes('/404') })],
 });
