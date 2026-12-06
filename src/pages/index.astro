@@ -9,7 +9,7 @@ const excerpts = (await excerptsByDate()).slice(0, 5);
 <Base title="incremental.coach">
   {lead ? (
     <article class="c-lead">
-      <Category category={lead.data.category} />
+      <div class="c-meta"><span class="c-latest">Latest post</span><Category category={lead.data.category} /></div>
       <h1><a href={`/writing/${lead.id}/`}>{lead.data.title}</a></h1>
       <p>{lead.data.description}</p>
       <span class="date">{formatDate(lead.data.date)} · {readingMinutes(lead.body)} min read</span>
@@ -24,6 +24,8 @@ const excerpts = (await excerptsByDate()).slice(0, 5);
 </Base>
 <style>
 .c-lead{margin-top:80px;max-width:900px;padding-bottom:56px;border-bottom:1px solid var(--rule)}
+.c-meta{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.c-latest{font-size:14px;font-weight:600;color:var(--bg);background:var(--amber);padding:3px 10px;border-radius:3px}
 .c-lead h1{font-size:72px;letter-spacing:-.04em;line-height:1.02;margin:18px 0 20px}
 .c-lead h1 a:hover{color:var(--amber)}
 .c-lead p{font-family:var(--serif);font-size:22px;color:var(--soft-text);max-width:52ch;margin-bottom:18px}
