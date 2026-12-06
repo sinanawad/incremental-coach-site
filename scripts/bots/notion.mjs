@@ -1,0 +1,161 @@
+// Notion API helpers and the Notion page -> content file conversion.
+// Pure functions (slugify, cleanMarkdown, buildFile) are unit-tested in notion.test.mjs.
+
+const NOTION_API = 'https://api.notion.com/v1';
+// 2026-03-11 supports both data source queries and GET /pages/{id}/markdown (Markdown v1 by default).
+const NOTION_VERSION = '2026-03-11';
+
+// Where each Notion database goes in the repo. IDs are Notion data source IDs (not secret).
+export const COLLECTIONS = {
+  posts: {
+    dataSource: '42e8b63f-89a6-8148-ba0a-000b6b038c06', // incremental.coach > Writing > Posts
+    dir: 'src/content/posts',
+    branchPrefix: 'post/',
+  },
+  excerpts: {
+    dataSource: '42e8b63f-89a6-813a-88c1-000b73957d7c', // incremental.coach > Excerpts > Excerpts
+    dir: 'src/content/excerpts',
+    branchPrefix: 'excerpt/',
+  },
+};
+
+export async function notion(path, { method = 'GET', body } = {}) {
+  const token = process.env.NOTION_TOKEN;
+  if (!token) throw new Error('NOTION_TOKEN is not set');
+  const res = await fetch(`${NOTION_API}${path}`, {
+    method,
+    headers: {
+      Authorization: `Bearer ${token}`,
+      'Notion-Version': NOTION_VERSION,
+      'Content-Type': 'application/json',
+    },
+    body: body ? JSON.stringify(body) : undefined,
+  });
+  if (!res.ok) throw new Error(`Notion ${method} ${path} -> ${res.status} ${await res.text()}`);
+  return res.json();
+}
+
+/** All pages in a data source with Status = Done. */
+export async function donePages(dataSource) {
+  const pages = [];
+  let cursor;
+  do {
+    const r = await notion(`/data_sources/${dataSource}/query`, {
+      method: 'POST',
+      body: { filter: { property: 'Status', status: { equals: 'Done' } }, start_cursor: cursor, page_size: 100 },
+    });
+    pages.push(...r.results);
+    cursor = r.has_more ? r.next_cursor : undefined;
+  } while (cursor);
+  return pages;
+}
+
+export async function pageMarkdown(pageId) {
+  return notion(`/pages/${pageId}/markdown`);
+}
+
+/** Sets Status (and optionally PR / Error) on a Notion page. */
+export async function setStatus(pageId, status, { pr, error } = {}) {
+  const properties = { Status: { status: { name: status } } };
+  if (pr !== undefined) properties.PR = { url: pr || null };
+  if (error !== undefined) {
+    properties.Error = { rich_text: error ? [{ type: 'text', text: { content: error.slice(0, 1900) } }] : [] };
+  }
+  return notion(`/pages/${pageId}`, { method: 'PATCH', body: { properties } });
+}
+
+// ---------- property readers ----------
+
+const plain = (rich = []) => rich.map((t) => t.plain_text ?? '').join('').trim();
+
+/** Reads the properties this pipeline uses into plain values (missing ones are undefined). */
+export function readProps(page) {
+  const p = page.properties ?? {};
+  const get = (name) => p[name];
+  const titleProp = Object.values(p).find((v) => v?.type === 'title');
+  const text = (name) => (get(name)?.type === 'rich_text' ? plain(get(name).rich_text) || undefined : undefined);
+  return {
+    title: titleProp ? plain(titleProp.title) || undefined : undefined,
+    description: text('Description'),
+    category: get('Category')?.select?.name,
+    tags: (get('Tags')?.multi_select ?? []).map((o) => o.name),
+    date: get('Date')?.date?.start?.slice(0, 10),
+    url: get('URL')?.url ?? undefined,
+    sourceTitle: text('Source title'),
+    sourceSite: text('Source site'),
+    sourceAuthor: text('Source author'),
+    verdict: text('Verdict'),
+    pr: get('PR')?.url ?? undefined,
+  };
+}
+
+// ---------- conversion ----------
+
+export function slugify(title) {
+  return title
+    .normalize('NFKD')
+    .replace(/[̀-ͯ]/g, '')
+    .toLowerCase()
+    .replace(/&/g, ' and ')
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '')
+    .slice(0, 80)
+    .replace(/-+$/, '');
+}
+
+// Notion Markdown v1 tags that are not standard Markdown. They are left in place and listed
+// in the PR, so the editor (Hermes) or Sinan can turn them into plain Markdown.
+const NOTION_TAGS = /<(callout|details|summary|columns|column|table|span|mention-[a-z-]+|audio|video|file|pdf|page|database|table_of_contents|synced_block|synced_block_reference|custom-block|unknown)\b/g;
+
+/** Cleans Notion Markdown v1 and returns { body, warnings }. */
+export function cleanMarkdown(md, { truncated = false } = {}) {
+  const warnings = [];
+  let body = md
+    .replace(/\r\n/g, '\n')
+    .replace(/^[ \t]*<empty-block\s*\/>[ \t]*$/gm, '') // Notion's explicit blank lines
+    .replace(/\s*\{color="[^"]*"\}/g, '') // block colour attributes
+    .replace(/\n{3,}/g, '\n\n')
+    .trim();
+
+  const tags = new Set([...body.matchAll(NOTION_TAGS)].map((m) => m[1]));
+  if (tags.size) warnings.push(`Notion-only blocks to convert by hand: ${[...tags].map((t) => `\`<${t}>\``).join(', ')}`);
+  if (/!\[[^\]]*\]\([^)]+\)/.test(body)) {
+    warnings.push('Contains images: Notion image links expire, so images must be added to the repo by hand.');
+  }
+  if (truncated) warnings.push('Notion returned a truncated page: some content may be missing.');
+  return { body: body + '\n', warnings };
+}
+
+const q = (s) => JSON.stringify(s); // a JSON string is a valid YAML double-quoted string
+
+/**
+ * Builds the content file for one Notion page. Fields that are empty in Notion are left out:
+ * the build then fails until the editor (Hermes) proposes them. Returns { path, content, missing }.
+ */
+export function buildFile(kind, props, body, { today }) {
+  const lines = ['---', `title: ${q(props.title)}`];
+  const missing = [];
+  if (kind === 'posts') {
+    if (props.description) lines.push(`description: ${q(props.description)}`);
+    else missing.push('description');
+  }
+  lines.push(`date: ${props.date || today}`);
+  if (props.category) lines.push(`category: ${props.category}`);
+  else missing.push('category');
+  if (props.tags.length) lines.push(`tags: [${props.tags.join(', ')}]`);
+  else missing.push('tags');
+  if (kind === 'excerpts') {
+    lines.push('source:');
+    lines.push(`  title: ${q(props.sourceTitle || '')}`);
+    if (props.sourceAuthor) lines.push(`  author: ${q(props.sourceAuthor)}`);
+    lines.push(`  site: ${q(props.sourceSite || '')}`);
+    lines.push(`  url: ${q(props.url)}`);
+    if (!props.sourceTitle) missing.push('source.title');
+    if (!props.sourceSite) missing.push('source.site');
+    if (props.verdict) lines.push(`verdict: ${q(props.verdict)}`);
+  }
+  lines.push('draft: false', '---', '');
+  if (kind === 'posts' && !/^(\*\*)?TL;DR/.test(body.trim())) missing.push('TL;DR first paragraph');
+  const slug = slugify(props.title);
+  return { slug, path: `${COLLECTIONS[kind].dir}/${slug}.md`, content: lines.join('\n') + '\n' + body, missing };
+}

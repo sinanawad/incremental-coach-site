@@ -44,8 +44,9 @@ Run `npm run build` before committing. It checks the frontmatter, the TL;DR, the
 
 ## Publishing
 
-- **Default:** commit the post straight to `main` (one post per commit, message `Publish: <slug>`). Cloudflare deploys it in a few minutes.
-- **Only if Sinan asks for a PR:** one PR per post, branch `post/<slug>`, a short description of what the post is and what you changed. No preview links and no links to agent sessions in the PR or commits. Give the preview link to Sinan directly instead.
+- **Default: one PR per post.** Branch `post/<slug>` (excerpts: `excerpt/<slug>`), commit message `Publish: <slug>`, a short description of what the post is and what you changed. Sinan reviews and merges; merging deploys. No preview links and no links to agent sessions in the PR or commits. Give the preview link to Sinan directly instead.
+- **From Notion:** the Notion-to-PR Action opens the PR as a draft. The editor (Hermes) commits its edits to that branch, comments what it changed (step 9) and marks the PR ready. See `bots/SETUP.md` and `bots/hermes/incremental-coach-editor/SKILL.md`.
+- `main` is protected: only Sinan can merge, and a bot PR may only change files in `src/content/posts/` or `src/content/excerpts/`.
 
 ## Don't
 

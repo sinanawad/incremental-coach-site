@@ -1,0 +1,52 @@
+# Required checks on every PR to main (see the ruleset in bots/SETUP.md).
+name: Checks
+
+on:
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version-file: .node-version
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - run: node --test scripts/bots/*.test.mjs
+
+  # Bot PRs (opened by a GitHub App, or on a post/ or excerpt/ branch) may only add or change
+  # content files. Passes without checking for everyone else's PRs, so it can be a required check.
+  content-paths:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 2 # the PR merge commit and its first parent (main)
+          persist-credentials: false
+      - name: Check changed paths
+        env:
+          AUTHOR_TYPE: ${{ github.event.pull_request.user.type }}
+          HEAD_REF: ${{ github.head_ref }}
+        run: |
+          if [[ "$AUTHOR_TYPE" != "Bot" && "$HEAD_REF" != post/* && "$HEAD_REF" != excerpt/* ]]; then
+            echo "Not a bot PR: nothing to check."
+            exit 0
+          fi
+          bad=$(git diff --name-only HEAD^1 HEAD | grep -Ev '^src/content/(posts|excerpts)/[a-z0-9-]+\.md$' || true)
+          if [[ -n "$bad" ]]; then
+            echo "::error::Bot PRs may only change files in src/content/posts/ or src/content/excerpts/. Not allowed:"
+            echo "$bad"
+            exit 1
+          fi
+          echo "OK: only content files changed."
