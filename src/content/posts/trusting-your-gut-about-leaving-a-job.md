@@ -68,4 +68,4 @@ If you have a story about following, or ignoring, your gut at work, I would like
 
 ---
 
-*First published on LinkedIn in December 2019. AI fact-checked in December 2026.*
+*First published on LinkedIn in December 2019. AI-edited and fact-checked in December 2026.*
