@@ -55,4 +55,12 @@ const portfolio = defineCollection({
   }),
 });
 
-export const collections = { posts, excerpts, portfolio };
+const pages = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/pages' }),
+  schema: z.object({
+    title: z.string().min(1),
+    description: z.string().min(1).max(200),
+  }),
+});
+
+export const collections = { posts, excerpts, portfolio, pages };

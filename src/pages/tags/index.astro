@@ -1,0 +1,11 @@
+---
+import Base from '../../layouts/Base.astro';
+import { postsByDate, excerptsByDate } from '../../lib/content';
+const all = [...(await postsByDate()), ...(await excerptsByDate())].flatMap((e) => e.data.tags);
+const counts = [...all.reduce((m, t) => m.set(t, (m.get(t) ?? 0) + 1), new Map<string, number>())].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
+---
+<Base title="Tags · incremental.coach" description="All topics on the site.">
+  <h1 class="page-title">Tags</h1>
+  <p class="page-intro">Every topic on the site, most used first.</p>
+  <ul class="taglist">{counts.map(([t, n]) => <li><a href={`/tags/${t}/`}>{t}</a> <span class="date">{n}</span></li>)}</ul>
+</Base>

@@ -1,23 +1,21 @@
 ---
-import Base from '../layouts/Base.astro';
-import { render } from 'astro:content';
-import { portfolioOrdered, span } from '../lib/content';
+import Base from '../../layouts/Base.astro';
+import { portfolioOrdered, span } from '../../lib/content';
 const items = await portfolioOrdered();
-const rendered = await Promise.all(items.map(async (i) => ({ i, Content: (await render(i)).Content })));
+
 const KIND = { role: 'Role', project: 'Project', talk: 'Talk' } as const;
 ---
 <Base title="Work · incremental.coach" description="Roles, projects and talks.">
   <h1 class="page-title">Work</h1>
   <p class="page-intro">Roles, projects and talks.</p>
   <div class="history">
-    {rendered.map(({ i, Content }) => (
+    {items.map((i) => (
       <article class="role">
         <span class="yr">{span(i.data.start, i.data.end)}</span>
         <div>
-          <h2>{i.data.link ? <a href={i.data.link} rel="noopener">{i.data.title}</a> : i.data.title}</h2>
+          <h2><a href={`/portfolio/${i.id}/`}>{i.data.title}</a></h2>
           <p class="org">{KIND[i.data.kind]}{i.data.organisation && `, ${i.data.organisation}`}</p>
           <p class="summary">{i.data.summary}</p>
-          <div class="more"><Content /></div>
         </div>
       </article>
     ))}

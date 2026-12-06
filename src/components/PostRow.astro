@@ -2,11 +2,12 @@
 import type { CollectionEntry } from 'astro:content';
 import Category from './Category.astro';
 import { formatDate } from '../lib/content';
-interface Props { post: CollectionEntry<'posts'> }
-const { post } = Astro.props;
+interface Props { post: CollectionEntry<'posts'>; level?: 2 | 3 }
+const { post, level = 3 } = Astro.props;
+const H = level === 2 ? 'h2' : 'h3';
 ---
 <article class="post">
   <time class="date" datetime={post.data.date.toISOString()}>{formatDate(post.data.date)}</time>
-  <div><h3><a href={`/posts/${post.id}/`}>{post.data.title}</a></h3><p>{post.data.description}</p></div>
+  <div><H class="row-title"><a href={`/writing/${post.id}/`}>{post.data.title}</a></H><p>{post.data.description}</p></div>
   <Category category={post.data.category} />
 </article>
