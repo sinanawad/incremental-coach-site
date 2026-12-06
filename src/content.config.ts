@@ -54,6 +54,7 @@ const portfolio = defineCollection({
     end: z.coerce.date().optional(), // omit = ongoing
     summary: z.string().min(1).max(240),
     link: z.url().optional(),
+    stack: z.array(z.string().min(1)).default([]), // technologies, shown on Work
     order: z.number().int().default(0),
     draft: z.boolean().default(false),
   }),
