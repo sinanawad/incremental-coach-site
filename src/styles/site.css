@@ -17,7 +17,7 @@ h1,h2,h3{font-weight:700;letter-spacing:-.025em;line-height:1.1}
 .nav a:hover{color:var(--text)}
 .nav a[aria-current]{color:var(--text);box-shadow:0 2px 0 var(--amber)}
 footer.foot{margin-top:110px;padding:28px 0 56px;border-top:1px solid var(--rule);display:flex;justify-content:space-between;gap:20px;color:var(--muted);font-size:14px}
-footer.foot nav{display:flex;gap:22px}
+footer.foot nav{display:flex;flex-wrap:wrap;gap:10px 22px}
 footer.foot a:hover{color:var(--text)}
 
 /* Shared bits */
@@ -175,3 +175,4 @@ section{margin-top:96px}
 .comments .hint{color:var(--muted);font-size:15px;margin:6px 0 18px}
 .body .comments{grid-column:2}
 .ehead~.comments{max-width:860px}
+.empty{border-top:1px solid var(--rule);padding-top:24px;color:var(--muted);font-family:var(--serif);font-size:19px}

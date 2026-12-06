@@ -1,0 +1,41 @@
+---
+import Base from '../../layouts/Base.astro';
+import Category from '../../components/Category.astro';
+import { postsByDate, excerptsByDate, formatDate, readingMinutes } from '../../lib/content';
+const posts = await postsByDate();
+const [lead, ...rest] = posts;
+const excerpts = (await excerptsByDate()).slice(0, 5);
+---
+<Base title="Option C · incremental.coach">
+  {lead ? (
+    <article class="c-lead">
+      <Category category={lead.data.category} />
+      <h1><a href={`/writing/${lead.id}/`}>{lead.data.title}</a></h1>
+      <p>{lead.data.description}</p>
+      <span class="date">{formatDate(lead.data.date)} · {readingMinutes(lead.body)} min read</span>
+    </article>
+  ) : <p class="empty c-empty">Nothing published yet.</p>}
+  {(rest.length > 0 || excerpts.length > 0) && (
+    <div class="c-cols">
+      <section><h2>More writing</h2><ul>{rest.slice(0, 6).map((p) => <li><a href={`/writing/${p.id}/`}>{p.data.title}</a><span class="date">{formatDate(p.data.date)}</span></li>)}</ul><a class="c-all" href="/writing/">All writing</a></section>
+      <section><h2>Excerpts</h2><ul>{excerpts.map((e) => <li><a href={`/excerpts/${e.id}/`}>{e.data.title}</a><span class="date">{e.data.source.site}</span></li>)}</ul><a class="c-all" href="/excerpts/">All excerpts</a></section>
+    </div>
+  )}
+</Base>
+<style>
+.c-lead{margin-top:80px;max-width:900px;padding-bottom:56px;border-bottom:1px solid var(--rule)}
+.c-lead h1{font-size:72px;letter-spacing:-.04em;line-height:1.02;margin:18px 0 20px}
+.c-lead h1 a:hover{color:var(--amber)}
+.c-lead p{font-family:var(--serif);font-size:22px;color:var(--soft-text);max-width:52ch;margin-bottom:18px}
+.c-cols{display:grid;grid-template-columns:1fr 1fr;gap:56px;margin-top:48px}
+.c-cols section{margin-top:0}
+.c-cols h2{font-size:15px;font-weight:600;color:var(--muted);letter-spacing:0;margin-bottom:12px}
+.c-cols ul{list-style:none;border-top:1px solid var(--rule)}
+.c-cols li{display:flex;justify-content:space-between;gap:16px;align-items:baseline;padding:14px 0;border-bottom:1px solid var(--rule)}
+.c-cols li a{font-size:19px;font-weight:600;letter-spacing:-.015em}
+.c-cols li a:hover{color:var(--amber)}
+.c-cols li .date{white-space:nowrap}
+.c-all{display:inline-block;margin-top:14px;color:var(--amber);font-weight:600;font-size:15px}
+.c-empty{margin-top:56px}
+@media (max-width:700px){.c-lead{margin-top:32px}.c-lead h1{font-size:42px}.c-cols{grid-template-columns:1fr}}
+</style>

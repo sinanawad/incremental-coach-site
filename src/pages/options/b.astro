@@ -1,0 +1,21 @@
+---
+import Base from '../../layouts/Base.astro';
+import Curve from '../../components/Curve.astro';
+import PostRow from '../../components/PostRow.astro';
+import ExcerptCard from '../../components/ExcerptCard.astro';
+import { postsByDate, excerptsByDate } from '../../lib/content';
+const posts = (await postsByDate()).slice(0, 5);
+const excerpts = (await excerptsByDate()).slice(0, 2);
+---
+<Base title="Option B · incremental.coach">
+  <div class="b-strip"><Curve /></div>
+  {posts.length > 0 && (<section class="b-sec"><div class="sh"><h2>Writing</h2><a href="/writing/">All writing</a></div><div class="posts">{posts.map((p) => <PostRow post={p} />)}</div></section>)}
+  {excerpts.length > 0 && (<section class="b-sec"><div class="sh"><h2>Excerpts</h2><a href="/excerpts/">All excerpts</a></div><div class="exgrid">{excerpts.map((e) => <ExcerptCard excerpt={e} />)}</div></section>)}
+  {posts.length + excerpts.length === 0 && <p class="empty b-empty">Nothing published yet.</p>}
+</Base>
+<style>
+.b-strip :global(.curve){height:150px;margin-top:24px}
+.b-strip :global(.curve .lab:first-of-type){display:none}
+.b-sec{margin-top:72px}
+.b-empty{margin-top:56px}
+</style>
