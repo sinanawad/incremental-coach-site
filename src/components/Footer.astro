@@ -7,12 +7,9 @@ const links = [
   { href: '/rss.xml', label: 'RSS' },
   { href: '/colophon/', label: 'Colophon' },
 ];
-const photoInFooter = process.env.PHOTO_PLACEMENT !== 'nav';
 ---
 <footer class="foot">
-  <span class="sig">{photoInFooter
-    ? <a class="me" href="/about/" title="About"><img src="/sinan.webp" width="24" height="24" alt="" />Sinan</a>
-    : 'Sinan'}, {new Date().getFullYear()}. A fraction better, every time.</span>
+  <span class="sig"><a class="me" href="/about/" title="About"><img src="/sinan.webp" width="24" height="24" alt="" />Sinan</a>, {new Date().getFullYear()}. A fraction better, every time.</span>
   <nav aria-label="Footer">
     {links.map((l) => <a href={l.href}>{l.label}</a>)}
   </nav>
