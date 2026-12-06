@@ -1,6 +1,7 @@
 ---
 title: Director of Software Engineering
 kind: role
+logo: quickbase
 organisation: Quickbase
 start: 2021-07-01
 end: 2023-01-01

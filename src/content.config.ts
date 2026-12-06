@@ -50,6 +50,7 @@ const portfolio = defineCollection({
     title: z.string().min(1),
     kind: z.enum(['role', 'project', 'talk']),
     organisation: z.string().optional(),
+    logo: z.string().optional(), // file name in src/assets/logos, without .svg
     start: z.coerce.date(),
     end: z.coerce.date().optional(), // omit = ongoing
     summary: z.string().min(1).max(240),

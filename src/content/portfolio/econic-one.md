@@ -1,6 +1,7 @@
 ---
 title: Chief Technology Officer
 kind: role
+logo: econic-one
 organisation: Econic One
 start: 2020-03-01
 end: 2021-06-01
