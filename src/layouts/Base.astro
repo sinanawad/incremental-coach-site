@@ -13,6 +13,9 @@ interface Props {
 }
 const { title, description = 'Engineering leadership, improved in small steps.', type = 'website', published } = Astro.props;
 const ogImage = new URL('/og.png', Astro.site);
+// Cloudflare Web Analytics (cookieless). Token is public by design: it is sent to every visitor.
+// Tied to the hostname in the Cloudflare dashboard; update it there in Phase 6.
+const CF_ANALYTICS_TOKEN = 'aef52459d4a74b0598a194bb8621a84c';
 const canonical = new URL(Astro.url.pathname, Astro.site);
 // Keep the temporary workers.dev address out of search engines until the Phase 6 domain move.
 const noindex = Astro.site?.hostname.endsWith('.workers.dev') ?? false;
@@ -51,5 +54,6 @@ const noindex = Astro.site?.hostname.endsWith('.workers.dev') ?? false;
       <main id="main"><slot /></main>
       <Footer />
     </div>
+    <script is:inline type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon={JSON.stringify({ token: CF_ANALYTICS_TOKEN })}></script>
   </body>
 </html>
