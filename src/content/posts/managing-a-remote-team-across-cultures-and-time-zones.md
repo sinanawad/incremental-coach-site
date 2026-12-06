@@ -5,7 +5,7 @@ date: 2019-12-09
 updated: 2026-12-06
 category: soft-skills
 tags: [management, remote-teams, culture]
-draft: true
+draft: false
 ---
 
 **TL;DR:** Managing a team located in another office, often in another culture and time zone, takes more of your time than managing a local team. Put culture first, assume good intent, keep the team diverse, remove bias, be transparent, and invest heavily in face time. The practical habits below cover calendars, communication, mixed teams, hierarchy, hiring and patience. Some advice has aged: today more remote work is done by individuals, and written, asynchronous communication often works better across time zones than another meeting.
