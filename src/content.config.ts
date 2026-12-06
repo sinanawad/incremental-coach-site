@@ -6,7 +6,9 @@ import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
 
 const category = z.enum(['soft-skills', 'coaching', 'technical']);
-const tags = z.array(z.string().min(1)).default([]);
+// Tags: 1 to 5, lowercase words joined by hyphens (e.g. `remote-teams`), so "Career" and "career" can't both exist.
+const tag = z.string().regex(/^[a-z0-9]+(-[a-z0-9]+)*$/, 'tags must be lowercase words joined by hyphens, e.g. remote-teams');
+const tags = z.array(tag).min(1, 'add at least 1 tag').max(5, 'use at most 5 tags');
 
 const posts = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/posts' }),
@@ -18,6 +20,8 @@ const posts = defineCollection({
     category,
     tags,
     cover: z.string().optional(),
+    // true only when the post was AI-edited AND fact-checked; then the AI footnote is required (src/lib/checks.ts).
+    aiEdited: z.boolean().default(false),
     draft: z.boolean().default(false),
   }),
 });

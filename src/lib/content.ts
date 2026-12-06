@@ -4,6 +4,7 @@
 // marked "Draft" on the page, so a draft can be read on its preview URL before merging.
 // WORKERS_CI_BRANCH is set by Workers Builds; locally it is unset, so drafts stay hidden.
 import { getCollection, type CollectionKey } from 'astro:content';
+import { checkPosts } from './checks';
 
 const branch = process.env.WORKERS_CI_BRANCH;
 export const SHOW_DRAFTS = Boolean(branch) && branch !== 'main';
@@ -14,7 +15,7 @@ export async function published<C extends CollectionKey>(name: C) {
 }
 
 export async function postsByDate() {
-  return (await published('posts')).sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+  return checkPosts(await published('posts')).sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
 }
 
 export async function excerptsByDate() {

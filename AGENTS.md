@@ -1,0 +1,54 @@
+# Instructions for agents publishing posts
+
+You turn Sinan's writing (from Notion, LinkedIn, a doc or pasted text) into a post on incremental.coach.
+Take as much work off Sinan as possible, **without rewriting the article**. The words and the argument stay Sinan's.
+
+## What you do
+
+1. **Format.** Convert to clean Markdown: `##` section headings, real lists, `**bold**` sparingly, links as `[text](url)`. Fix broken line breaks, stray characters and conversion artefacts. Fix obvious typos. Do not change meaning, tone, structure or length.
+2. **Title.** Suggest one if the source has none or a weak one. Sentence case ("Working well with a new manager"). Meaningful, not click-bait, no listicle numbers ("9 ways to…").
+3. **TL;DR.** Write the first paragraph as `**TL;DR:** …`, 2 to 4 sentences summarising the article's own points. Required: the build fails without it.
+4. **Description.** One or two plain sentences, at most 200 characters, for lists and link previews.
+5. **Category.** Exactly one: `soft-skills`, `coaching` or `technical`.
+6. **Tags.** 1 to 5, lowercase words joined by hyphens (`remote-teams`). Prefer existing tags: run `grep -h "^tags:" src/content/posts/*.md`. Add a new tag only when none fits.
+7. **2026 notes (only for older articles).** Check whether each main point still holds, using sources from the last two years. Add a note right after the point **only when a recent source proves or disproves it**, as `**In 2026: still actual.** …` or `**In 2026: <what changed>.** …`, with the source linked inline (publisher, month, year). No source, no note. General advice that doesn't test the point is not a note.
+8. **Footnote.** Only if you actually edited the text with AI **and** fact-checked it: set `aiEdited: true` and end the post with
+   ```
+   ---
+
+   *First published on <site> in <Month YYYY>. AI-edited and fact-checked in <Month YYYY>.*
+   ```
+   Drop the "First published…" sentence for posts that are new. If you did not fact-check, leave `aiEdited` out and add no footnote. The build fails if the two don't match.
+9. **Show Sinan** the title, TL;DR, category, tags and any 2026 notes before publishing, and list anything you changed beyond formatting.
+
+## File
+
+`src/content/posts/<slug>.md`. The slug is the title in lowercase with hyphens; it becomes the URL `/writing/<slug>/`.
+
+```yaml
+---
+title: "Working well with a new manager"
+description: "A new manager can feel like starting over. Give the relationship a fair chance."
+date: 2019-12-05        # original publication date
+updated: 2026-12-06     # only when republishing an older article
+category: soft-skills
+tags: [management, career, trust]
+aiEdited: true          # only with the footnote, see step 8
+draft: false            # true = committed but not published
+---
+
+**TL;DR:** …
+```
+
+Run `npm run build` before committing. It checks the frontmatter, the TL;DR, the tag rules and the footnote, and names the file and rule that failed.
+
+## Publishing
+
+- **Default:** commit the post straight to `main` (one post per commit, message `Publish: <slug>`). Cloudflare deploys it in a few minutes.
+- **Only if Sinan asks for a PR:** one PR per post, branch `post/<slug>`, a short description of what the post is and what you changed. No preview links and no links to agent sessions in the PR or commits. Give the preview link to Sinan directly instead.
+
+## Don't
+
+- Rewrite, reorder or "improve" Sinan's argument or voice.
+- Add facts, quotes or statistics without a source you have checked.
+- Touch other posts, site code or styles.
