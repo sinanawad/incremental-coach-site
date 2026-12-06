@@ -1,21 +1,36 @@
 ---
 import Base from '../../layouts/Base.astro';
+import Category from '../../components/Category.astro';
 import { render } from 'astro:content';
-import { published, formatDate } from '../../lib/content';
+import { published, formatDate, readingMinutes } from '../../lib/content';
 export async function getStaticPaths() {
   const posts = await published('posts');
   return posts.map((entry) => ({ params: { id: entry.id }, props: { entry } }));
 }
 const { entry } = Astro.props;
-const { Content } = await render(entry);
+const { Content, headings } = await render(entry);
+const toc = headings.filter((h) => h.depth === 2);
+const d = entry.data;
 ---
-<Base title={`${entry.data.title} · incremental.coach`} description={entry.data.description}>
-  <main>
-    <article>
-      <h1>{entry.data.title}</h1>
-      <p><time datetime={entry.data.date.toISOString()}>{formatDate(entry.data.date)}</time> · {entry.data.category}</p>
-      <p>{entry.data.tags.map((t) => <a href={`/tags/${t}/`}>#{t}</a>)}</p>
-      <Content />
-    </article>
-  </main>
+<Base title={`${d.title} · incremental.coach`} description={d.description}>
+  <header class="phead">
+    <Category category={d.category} />
+    <h1>{d.title}</h1>
+    <p class="standfirst">{d.description}</p>
+    <div class="meta">
+      <span>Published <b><time datetime={d.date.toISOString()}>{formatDate(d.date)}</time></b></span>
+      {d.updated && <span>Updated <b><time datetime={d.updated.toISOString()}>{formatDate(d.updated)}</time></b></span>}
+      <span><b>{readingMinutes(entry.body)} minute</b> read</span>
+    </div>
+  </header>
+  <div class="body">
+    <nav class="toc" aria-label="On this page">
+      {toc.length > 1 && (<><p>On this page</p>{toc.map((h) => <a href={`#${h.slug}`}>{h.text}</a>)}</>)}
+    </nav>
+    <article class="prose"><Content /></article>
+    <aside class="aside">
+      {d.tags.length > 0 && <div><b>Tags</b><span class="tags">{d.tags.map((t) => <a href={`/tags/${t}/`}>{t}</a>)}</span></div>}
+      <div><b>More</b><a class="link" href="/posts/">All writing</a></div>
+    </aside>
+  </div>
 </Base>

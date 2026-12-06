@@ -23,3 +23,29 @@ export async function portfolioOrdered() {
 
 export const formatDate = (d: Date) =>
   d.toLocaleDateString('en-GB', { year: 'numeric', month: 'short', day: 'numeric', timeZone: 'UTC' });
+
+export const CATEGORY = {
+  'soft-skills': { label: 'Soft skills', cls: 'soft' },
+  coaching: { label: 'Coaching', cls: 'coach' },
+  technical: { label: 'Technical', cls: 'tech' },
+} as const;
+
+/** About 220 words a minute, rounded up. */
+export const readingMinutes = (body = '') => Math.max(1, Math.ceil(body.split(/\s+/).filter(Boolean).length / 220));
+
+/** First Markdown blockquote in an entry body, used as the teaser quote for excerpts. */
+export function firstQuote(body = ''): string | undefined {
+  const lines: string[] = [];
+  for (const line of body.split('\n')) {
+    if (line.startsWith('>')) lines.push(line.replace(/^>\s?/, ''));
+    else if (lines.length) break;
+  }
+  return lines.join(' ').trim() || undefined;
+}
+
+export const year = (d?: Date) => (d ? String(d.getUTCFullYear()) : 'now');
+export const span = (start: Date, end?: Date) => {
+  const a = year(start);
+  const b = year(end);
+  return a === b ? a : `${a}–${b}`;
+};

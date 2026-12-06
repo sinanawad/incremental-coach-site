@@ -8,8 +8,12 @@ source:
   author: Example Author
   site: example.com
   url: https://example.com/feedback
-verdict: Worth reading, with one caveat.
+verdict: Worth 15 minutes, for new managers.
 ---
-> Short quoted passage from the source goes here.
+> Feedback that arrives a month late is a history lesson, not feedback.
 
-Sinan's commentary goes here. (Sample entry.)
+This is sample commentary. In my experience the delay is rarely about courage; it is about not having a regular slot for it.
+
+> Specific beats kind. Kind and specific beats both.
+
+Second sample note. Replace this file with a real excerpt.
