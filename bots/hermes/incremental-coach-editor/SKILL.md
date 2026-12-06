@@ -9,10 +9,10 @@ metadata:
     tags: [github, blog, editing]
 required_environment_variables:
   - name: HERMES_APP_ID
-    prompt: App ID of the incremental-coach Hermes GitHub App
-    help: GitHub > Settings > Developer settings > GitHub Apps > the Hermes App > App ID
+    prompt: App ID of the incremental-coach publisher GitHub App
+    help: GitHub > Settings > Developer settings > GitHub Apps > the App > App ID
   - name: HERMES_APP_KEY_FILE
-    prompt: Full path to the Hermes GitHub App private key (.pem)
+    prompt: Full path to Hermes's private key for that App (.pem)
     help: Keep it readable only by you (chmod 600). It never leaves this machine.
 ---
 
@@ -25,7 +25,7 @@ Run from the repository clone (the cron job's workdir). `AGENTS.md` in that clon
 ## Hard rules
 
 - Run every `gh` and `git` command that talks to GitHub through `bots/hermes/bot.sh` (for example
-  `bots/hermes/bot.sh gh pr list`). It signs in as the Hermes GitHub App. Never run plain `gh` or
+  `bots/hermes/bot.sh gh pr list`). It signs in as the publishing GitHub App with Hermes's own key. Never run plain `gh` or
   `git push`/`git fetch`: they would use Sinan's own account. If `bot.sh` fails, stop and report.
 - Change only the one content file in the PR. Never touch other files, other PRs or `main`.
 - Never merge, approve or close a PR. Sinan does that.

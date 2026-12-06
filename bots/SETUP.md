@@ -12,8 +12,9 @@ How a Notion page becomes a post:
    and marks the PR ready for review.
 5. Sinan reviews and merges. [`mark-published.yml`](../.github/workflows/mark-published.yml) sets the Notion page to **Published**.
 
-Two GitHub Apps do the writing. Each can only reach this repo, with Contents and Pull requests write.
-Neither can merge: the `main` ruleset needs Sinan's approval as code owner.
+One GitHub App does the writing, with two private keys: one in the repo secrets for the Action, one on Sinan's
+machine for Hermes. It can only reach this repo, with Contents and Pull requests write. It cannot merge:
+the `main` ruleset needs Sinan's approval as code owner.
 
 ## One-time setup (Sinan)
 
@@ -46,14 +47,17 @@ Repo → Settings → Secrets and variables → Actions:
 
 Test: Actions → **Notion to PR** → **Run workflow** with **Dry run** ticked. The log lists what it would do.
 
-### 4. Hermes GitHub App
+### 4. Second key for Hermes
 
-Same as step 2, named e.g. `incremental-coach-hermes`. Keep its `.pem` on your machine only:
+On the publisher App's page (github.com/settings/apps → the App) → **Generate a private key** again.
+This second key is for Hermes only and stays on your machine; you can delete it alone if it leaks.
 
 ```sh
-mkdir -p ~/.config/incremental-coach && mv ~/Downloads/incremental-coach-hermes.*.pem ~/.config/incremental-coach/hermes-app.pem
+mkdir -p ~/.config/incremental-coach && mv ~/Downloads/incremental-coach-publisher.*.pem ~/.config/incremental-coach/hermes-app.pem
 chmod 600 ~/.config/incremental-coach/hermes-app.pem
 ```
+
+(Check the file name in Downloads: the first key may still be there too. Use the newest one.)
 
 ### 5. Protect `main`
 
@@ -72,7 +76,7 @@ Also:
 - Settings → Actions → General → Workflow permissions: **Read repository contents and packages permissions**.
 - Settings → Advanced Security (or Code security): turn on **Secret Protection** / **Push protection**.
 
-Why code owner review matters: an App with Pull requests write can approve another App's PR.
+Why code owner review matters: an App with Pull requests write can approve PRs it did not open.
 With code owner review required, only your approval counts.
 
 ### 6. Hermes
@@ -87,7 +91,7 @@ hermes cron create "every 1d at 07:00" "Edit new incremental.coach draft PRs" \
   --skill incremental-coach-editor --workdir ~/hermes/incremental-coach-site --timezone Europe/Sofia
 ```
 
-Hermes asks for `HERMES_APP_ID` and `HERMES_APP_KEY_FILE` (`~/.config/incremental-coach/hermes-app.pem`) the first time.
+Hermes asks for `HERMES_APP_ID` (the publisher App ID) and `HERMES_APP_KEY_FILE` (`~/.config/incremental-coach/hermes-app.pem`) the first time.
 `--workdir` must be an absolute path: replace `~` with your home folder if Hermes refuses it.
 Check the App identity works: `HERMES_APP_ID=… HERMES_APP_KEY_FILE=… bots/hermes/bot.sh gh pr list`.
 

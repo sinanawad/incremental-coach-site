@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Runs gh or git as the Hermes GitHub App, never as Sinan.
+# Runs gh or git as the publishing GitHub App (with Hermes's own key), never as Sinan.
 #   bots/hermes/bot.sh gh pr list ...
 #   bots/hermes/bot.sh git push origin HEAD:post/my-post
 # Needs: HERMES_APP_ID, HERMES_APP_KEY_FILE (path to the App's .pem), node, gh, git.
@@ -7,7 +7,7 @@
 set -euo pipefail
 
 : "${HERMES_APP_ID:?set HERMES_APP_ID}"
-: "${HERMES_APP_KEY_FILE:?set HERMES_APP_KEY_FILE to the Hermes App .pem path}"
+: "${HERMES_APP_KEY_FILE:?set HERMES_APP_KEY_FILE to the path of the Hermes key (.pem)}"
 
 root=$(cd "$(dirname "$0")/../.." && pwd)
 cache="${XDG_CACHE_HOME:-$HOME/.cache}/incremental-coach-hermes-token.json"
