@@ -1,5 +1,5 @@
 ---
-title: "Managing a team in another office"
+title: "Managing a remote team across cultures and time zones"
 description: "What helped me manage, and be managed by, teams in other countries: culture first, assume good intent, plenty of face time, and practical habits for time zones and communication."
 date: 2019-12-09
 updated: 2026-12-06
