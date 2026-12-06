@@ -44,8 +44,6 @@ I had been thinking about leaving for more than two years. I talked about it wit
 
 When you have invested that long in a relationship, do not throw it away on a whim. Take the time to think it through, but remember you are not only a brain. Your instincts and feelings are part of the decision too.
 
-**In 2026: still actual.** One addition: run a "premortem" before you resign. Imagine it is a year later and the move has failed, then list why. Coaches now recommend it for any decision you will live with for a while, including accepting a job ([Laurie Ruettimann, January 2026](https://laurieruettimann.com/premortem/); [Open University Business School, April 2026](https://business-school.open.ac.uk/alumni/professional-knowledge-bank/pre-mortem-mindset)). If the reasons you list are ones you can handle, your gut has passed the test.
-
 ## 3. What is the worst that can happen if I leap?
 
 I left without another job lined up. I knew I would sit at home for a while, and I knew I had savings, so my family and I would be fine.
