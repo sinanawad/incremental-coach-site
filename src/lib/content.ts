@@ -1,9 +1,15 @@
 // Draft guard: every page reads content through these helpers,
-// so an entry with `draft: true` is never listed and never gets a page.
+// so an entry with `draft: true` is never listed and never gets a page on production.
+// Exception: Workers Builds preview builds (any branch other than main) include drafts,
+// marked "Draft" on the page, so a draft can be read on its preview URL before merging.
+// WORKERS_CI_BRANCH is set by Workers Builds; locally it is unset, so drafts stay hidden.
 import { getCollection, type CollectionKey } from 'astro:content';
 
+const branch = process.env.WORKERS_CI_BRANCH;
+export const SHOW_DRAFTS = Boolean(branch) && branch !== 'main';
+
 export async function published<C extends CollectionKey>(name: C) {
-  const entries = await getCollection(name, ({ data }) => data.draft !== true);
+  const entries = await getCollection(name, ({ data }) => SHOW_DRAFTS || data.draft !== true);
   return entries;
 }
 
