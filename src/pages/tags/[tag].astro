@@ -1,5 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
+import PostRow from '../../components/PostRow.astro';
+import ExcerptCard from '../../components/ExcerptCard.astro';
 import { postsByDate, excerptsByDate } from '../../lib/content';
 export async function getStaticPaths() {
   const [posts, excerpts] = await Promise.all([postsByDate(), excerptsByDate()]);
@@ -15,12 +17,9 @@ export async function getStaticPaths() {
 }
 const { tag, posts, excerpts } = Astro.props;
 ---
-<Base title={`#${tag} · incremental.coach`}>
-  <main>
-    <h1>#{tag}</h1>
-    <ul>
-      {posts.map((p) => <li><a href={`/posts/${p.id}/`}>{p.data.title}</a></li>)}
-      {excerpts.map((e) => <li><a href={`/excerpts/${e.id}/`}>{e.data.title}</a> (excerpt)</li>)}
-    </ul>
-  </main>
+<Base title={`Tagged ${tag} · incremental.coach`}>
+  <h1 class="page-title">Tagged “{tag}”</h1>
+  <p class="page-intro">{posts.length} {posts.length === 1 ? 'post' : 'posts'}, {excerpts.length} {excerpts.length === 1 ? 'excerpt' : 'excerpts'}.</p>
+  {posts.length > 0 && <div class="posts">{posts.map((p) => <PostRow post={p} />)}</div>}
+  {excerpts.length > 0 && <section><div class="sh"><h2>Excerpts</h2></div><div class="exgrid">{excerpts.map((e) => <ExcerptCard excerpt={e} />)}</div></section>}
 </Base>

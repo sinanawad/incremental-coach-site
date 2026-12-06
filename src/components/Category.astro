@@ -1,0 +1,6 @@
+---
+import { CATEGORY } from '../lib/content';
+interface Props { category: keyof typeof CATEGORY }
+const c = CATEGORY[Astro.props.category];
+---
+<span class={`cat ${c.cls}`}>{c.label}</span>

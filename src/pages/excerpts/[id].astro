@@ -1,5 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
+import Category from '../../components/Category.astro';
 import { render } from 'astro:content';
 import { published, formatDate } from '../../lib/content';
 export async function getStaticPaths() {
@@ -8,16 +9,24 @@ export async function getStaticPaths() {
 }
 const { entry } = Astro.props;
 const { Content } = await render(entry);
-const s = entry.data.source;
+const d = entry.data;
+const s = d.source;
 ---
-<Base title={`${entry.data.title} · incremental.coach`}>
-  <main>
-    <article>
-      <h1>{entry.data.title}</h1>
-      <p><time datetime={entry.data.date.toISOString()}>{formatDate(entry.data.date)}</time> · {entry.data.category}</p>
-      <p>Source: <a href={s.url} rel="noopener">{s.title}</a>{s.author && ` by ${s.author}`}, {s.site}</p>
-      {entry.data.verdict && <p><strong>Verdict:</strong> {entry.data.verdict}</p>}
-      <Content />
-    </article>
-  </main>
+<Base title={`${d.title} · incremental.coach`} description={d.verdict ?? `Excerpt from "${s.title}" with notes.`}>
+  <header class="ehead">
+    <div class="cats"><span class="cat exc">Excerpt</span><Category category={d.category} /></div>
+    <h1>{d.title}</h1>
+    <p>Passages from "{s.title}", with my notes. Saved <time datetime={d.date.toISOString()}>{formatDate(d.date)}</time>.</p>
+    <div class="source">
+      <div><b>{s.title}</b><span>{[s.author, s.site].filter(Boolean).join(', ')}</span></div>
+      <a href={s.url} rel="noopener">Read the full article</a>
+    </div>
+  </header>
+  <div class="commentary"><Content /></div>
+  <dl class="facts">
+    <div><dt>My verdict</dt><dd>{d.verdict ?? '—'}</dd></div>
+    <div><dt>Category</dt><dd><Category category={d.category} /></dd></div>
+    <div><dt>Tags</dt><dd>{d.tags.length ? d.tags.map((t, i) => <>{i > 0 && ', '}<a href={`/tags/${t}/`}>{t}</a></>) : '—'}</dd></div>
+  </dl>
+  <p class="fair">Quotes are kept short and always link to the original. Read the full article for the author's argument.</p>
 </Base>

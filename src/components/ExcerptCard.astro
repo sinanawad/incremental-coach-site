@@ -1,0 +1,13 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { firstQuote } from '../lib/content';
+interface Props { excerpt: CollectionEntry<'excerpts'> }
+const { excerpt } = Astro.props;
+const quote = firstQuote(excerpt.body);
+const s = excerpt.data.source;
+---
+<div class="ex">
+  <blockquote>{quote ?? excerpt.data.title}</blockquote>
+  <p class="src"><a href={`/excerpts/${excerpt.id}/`}>From "{s.title}", {s.site}</a></p>
+  {excerpt.data.verdict && <p class="note"><b>My note:</b> {excerpt.data.verdict}</p>}
+</div>

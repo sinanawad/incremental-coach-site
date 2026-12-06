@@ -1,0 +1,11 @@
+---
+const links = [
+  { href: '/posts/', label: 'Writing' },
+  { href: '/excerpts/', label: 'Excerpts' },
+  { href: '/portfolio/', label: 'Work' },
+];
+---
+<footer class="foot">
+  <span>Sinan, {new Date().getFullYear()}</span>
+  <nav aria-label="Footer">{links.map((l) => <a href={l.href}>{l.label}</a>)}</nav>
+</footer>

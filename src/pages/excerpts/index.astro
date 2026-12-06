@@ -1,15 +1,11 @@
 ---
 import Base from '../../layouts/Base.astro';
-import { excerptsByDate, formatDate } from '../../lib/content';
+import ExcerptCard from '../../components/ExcerptCard.astro';
+import { excerptsByDate } from '../../lib/content';
 const items = await excerptsByDate();
 ---
-<Base title="Excerpts · incremental.coach">
-  <main>
-    <h1>Excerpts</h1>
-    <ul>
-      {items.map((e) => (
-        <li><time datetime={e.data.date.toISOString()}>{formatDate(e.data.date)}</time> <a href={`/excerpts/${e.id}/`}>{e.data.title}</a> (from {e.data.source.site})</li>
-      ))}
-    </ul>
-  </main>
+<Base title="Excerpts · incremental.coach" description="Passages from other people's writing, with my notes.">
+  <h1 class="page-title">Excerpts</h1>
+  <p class="page-intro">Short passages from other people's writing, with my notes. Every quote links to the original.</p>
+  <div class="exgrid">{items.map((e) => <ExcerptCard excerpt={e} />)}</div>
 </Base>
