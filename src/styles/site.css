@@ -153,3 +153,6 @@ section{margin-top:96px}
 .body .comments{grid-column:2}
 .ehead~.comments{max-width:860px}
 .empty{border-top:1px solid var(--rule);padding-top:24px;color:var(--muted);font-family:var(--serif);font-size:19px}
+
+/* Draft marker, shown only on preview builds (see src/lib/content.ts). */
+.draft-flag{display:inline-block;margin:0 0 14px;padding:4px 10px;border:1px solid var(--amber);border-radius:4px;color:var(--amber);font-size:13px;letter-spacing:.04em;text-transform:uppercase}
