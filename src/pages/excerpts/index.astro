@@ -7,5 +7,7 @@ const items = await excerptsByDate();
 <Base title="Excerpts · incremental.coach" description="Passages from other people's writing, with my notes.">
   <h1 class="page-title">Excerpts</h1>
   <p class="page-intro">Short passages from other people's writing, with my notes. Every quote links to the original.</p>
-  <div class="exgrid">{items.map((e) => <ExcerptCard excerpt={e} />)}</div>
+  {items.length > 0
+    ? <div class="exgrid">{items.map((e) => <ExcerptCard excerpt={e} />)}</div>
+    : <p class="empty">No excerpts yet.</p>}
 </Base>

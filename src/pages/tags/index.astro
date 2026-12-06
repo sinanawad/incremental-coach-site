@@ -7,5 +7,7 @@ const counts = [...all.reduce((m, t) => m.set(t, (m.get(t) ?? 0) + 1), new Map<s
 <Base title="Tags · incremental.coach" description="All topics on the site.">
   <h1 class="page-title">Tags</h1>
   <p class="page-intro">Every topic on the site, most used first.</p>
-  <ul class="taglist">{counts.map(([t, n]) => <li><a href={`/tags/${t}/`}>{t}</a> <span class="date">{n}</span></li>)}</ul>
+  {counts.length > 0
+    ? <ul class="taglist">{counts.map(([t, n]) => <li><a href={`/tags/${t}/`}>{t}</a> <span class="date">{n}</span></li>)}</ul>
+    : <p class="empty">No tags yet. They appear with the first post.</p>}
 </Base>
