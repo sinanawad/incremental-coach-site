@@ -1,4 +1,7 @@
 ---
+import Social from './Social.astro';
+// Where the small photo link to About goes: 'footer' (default) or 'nav' (replaces the About label).
+const PHOTO_IN_NAV = process.env.PHOTO_PLACEMENT === 'nav';
 const links = [
   { href: '/writing/', label: 'Writing' },
   { href: '/excerpts/', label: 'Excerpts' },
@@ -14,6 +17,9 @@ const current = (href: string) => path.startsWith(href) || (href === '/writing/'
     <span>incremental<span class="tld">.coach</span></span>
   </a>
   <nav class="nav" aria-label="Main">
-    {links.map((l) => <a href={l.href} aria-current={current(l.href) ? 'page' : undefined}>{l.label}</a>)}
+    {links.map((l) => PHOTO_IN_NAV && l.href === '/about/'
+      ? <a class="me" href={l.href} aria-label="About" title="About" aria-current={current(l.href) ? 'page' : undefined}><img src="/sinan.webp" width="28" height="28" alt="" /></a>
+      : <a href={l.href} aria-current={current(l.href) ? 'page' : undefined}>{l.label}</a>)}
   </nav>
+  <Social />
 </header>

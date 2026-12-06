@@ -13,7 +13,12 @@ h1,h2,h3{font-weight:700;letter-spacing:-.025em;line-height:1.1}
 .brand{font-weight:700;font-size:18px;letter-spacing:-.01em;display:flex;align-items:center;gap:12px}
 .brand svg{display:block}
 .brand .tld{color:var(--muted);font-weight:500}
-.nav{display:flex;gap:30px;font-size:15px;color:var(--muted)}
+.nav{display:flex;align-items:center;gap:30px;font-size:15px;color:var(--muted);margin-left:auto}
+.nav .me img,.sig .me img{border-radius:50%;object-fit:cover;display:block}
+.nav .me[aria-current] img{box-shadow:0 0 0 2px var(--amber)}
+.nav .me[aria-current]{box-shadow:none}
+.sig .me{display:inline-flex;align-items:center;gap:8px;vertical-align:middle}
+.sig .me:hover{color:var(--text)}
 .nav a:hover{color:var(--text)}
 .nav a[aria-current]{color:var(--text);box-shadow:0 2px 0 var(--amber)}
 footer.foot{margin-top:110px;padding:28px 0 56px;border-top:1px solid var(--rule);display:flex;justify-content:space-between;gap:20px;color:var(--muted);font-size:14px}
@@ -127,7 +132,7 @@ section{margin-top:96px}
 @media (max-width:700px){
  .wrap{padding:0 22px}
  .mast{flex-wrap:wrap;padding:22px 0}
- .nav{gap:20px;width:100%}
+ .nav{gap:20px;width:100%;order:3;margin-left:0}
  .exgrid,.work,.facts{grid-template-columns:1fr}
  .job+.job,.facts div+div{padding-left:0;border-left:0;border-top:1px solid var(--rule)}
  .job{padding-bottom:20px}
