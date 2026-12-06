@@ -6,6 +6,12 @@
   // Free <name>.<account-subdomain>.workers.dev address. Set to false after the Phase 6 domain move.
   "workers_dev": true,
   "preview_urls": true,
+  // Phase 6: serve the site on the domain. Wrangler creates the DNS records and certificates;
+  // no other A/AAAA/CNAME record may exist for these hostnames when it deploys.
+  "routes": [
+    { "pattern": "incremental.coach", "custom_domain": true },
+    { "pattern": "www.incremental.coach", "custom_domain": true }
+  ],
   // Wrangler runs this before deploy/preview, so Workers Builds works even with an empty "Build command".
   "build": {
     "command": "npm run build"
