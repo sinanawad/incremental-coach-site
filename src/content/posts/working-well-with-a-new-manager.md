@@ -5,7 +5,7 @@ date: 2019-12-05
 updated: 2026-12-06
 category: soft-skills
 tags: [management, career, trust]
-draft: true
+draft: false
 ---
 
 **TL;DR:** When a restructuring gives you a new manager, it feels like being back at square one. Most of the work is theirs, but you can make the transition succeed: be patient, start an honest conversation early, do not compare them to your previous manager, give trust from the start, support them without becoming the teacher's pet, help them grow into the role, understand what drives them, keep it professional rather than chasing friendship, and stay true to your own values.
