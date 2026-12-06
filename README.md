@@ -12,8 +12,8 @@ Cloudflare Worker with static assets only (no Worker script), on the Workers Fre
 
 ## Settings that depend on the site address
 
-The public address is set in one place: the `SITE_URL` build variable (Workers Builds >
-Settings > Build > Variables). It feeds Astro's `site` setting, which drives canonical URLs
+The public address is set in one place: `DEFAULT_SITE_URL` in `astro.config.mjs`
+(a `SITE_URL` environment variable overrides it). It feeds Astro's `site` setting, which drives canonical URLs
 and, from later phases, the sitemap, RSS and Open Graph links. While `SITE_URL` is a
 `*.workers.dev` address, every page carries `noindex`.
 
