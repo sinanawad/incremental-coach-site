@@ -6,6 +6,10 @@
   // Free <name>.<account-subdomain>.workers.dev address. Set to false after the Phase 6 domain move.
   "workers_dev": true,
   "preview_urls": true,
+  // Wrangler runs this before deploy/preview, so Workers Builds works even with an empty "Build command".
+  "build": {
+    "command": "npm run build"
+  },
   "assets": {
     "directory": "./dist",
     "html_handling": "auto-trailing-slash",
