@@ -5,12 +5,16 @@ How a Notion page becomes a post:
 1. Sinan writes in Notion: **incremental.coach › Writing › Posts** or **› Excerpts › Excerpts**.
    New pages start with Status **Writing** and are ignored.
 2. Sinan sets Status to **Done**.
-3. Every 2 hours, [`notion-to-pr.yml`](../.github/workflows/notion-to-pr.yml) opens one **draft PR** per Done page
-   on branch `post/<slug>` or `excerpt/<slug>`, and sets the Notion page to **In review** (or **Needs fix** with an error).
-   Cloudflare builds a preview for the branch; its link goes in the Notion **Preview** column (live about 2 minutes after the PR opens).
-4. Once a day, a Claude scheduled task in Sinan's Claude project edits each draft PR following `AGENTS.md`
-   (procedure: [`EDITOR.md`](EDITOR.md)), comments what it changed, and marks the PR ready for review.
-5. Sinan reviews and merges. [`mark-published.yml`](../.github/workflows/mark-published.yml) sets the Notion page to **Published**.
+3. Every 2 hours, [`notion-to-pr.yml`](../.github/workflows/notion-to-pr.yml) opens one PR per Done page
+   on branch `post/<slug>` or `excerpt/<slug>`. In the same run, the edit pass
+   ([`scripts/bots/ai-edit.mjs`](../scripts/bots/ai-edit.mjs), Claude API) fills what is empty (description, category,
+   tags, TL;DR, excerpt source details), fixes obvious typos, comments what it changed and marks the PR ready.
+   It writes the filled-in fields, the PR and the **Preview** link back to Notion and sets the page to **In review**.
+   **Needs fix** (with the reason in **Error**) only when Sinan must act: no title, quotes over the legal limits, or a duplicate title.
+   Cloudflare builds a preview for every branch, even an incomplete one (missing fields show as "(missing)").
+4. Backup: once a day, a Claude scheduled task edits any PR still left as a draft (edit pass failed or API key
+   missing), following [`EDITOR.md`](EDITOR.md).
+5. Sinan opens the Preview link, then approves and merges. [`mark-published.yml`](../.github/workflows/mark-published.yml) sets the Notion page to **Published**.
 
 The Action writes as a GitHub App that can only reach this repo, with Contents and Pull requests write.
 It cannot merge: the `main` ruleset needs Sinan's approval as code owner. The Claude task's edits are pushed
@@ -44,6 +48,7 @@ Repo → Settings → Secrets and variables → Actions:
 | Secret | `NOTION_TOKEN` | the Notion token from step 1 |
 | Secret | `PUBLISHER_APP_PRIVATE_KEY` | the whole `.pem` file from step 2 |
 | Variable | `PUBLISHER_APP_ID` | the App ID from step 2 |
+| Secret | `ANTHROPIC_API_KEY` | an API key from [platform.claude.com](https://platform.claude.com) → API keys (pay per use) |
 
 Test: Actions → **Notion to PR** → **Run workflow** with **Dry run** ticked. The log lists what it would do.
 
@@ -68,10 +73,10 @@ Also:
 Why code owner review matters: an App with Pull requests write can approve PRs it did not open.
 With code owner review required, only your approval counts.
 
-### 5. Daily Claude editor
+### 5. Daily Claude editor (backup)
 
-Created by Claude in the project once this is merged: a scheduled task that runs [`EDITOR.md`](EDITOR.md) every day
-and reports which PRs are ready. Nothing to install.
+A scheduled task in the Claude project runs [`EDITOR.md`](EDITOR.md) every day for PRs the edit pass left as drafts.
+Nothing to install.
 
 ### 6. Notion Web Clipper
 

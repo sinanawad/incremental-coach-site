@@ -4,6 +4,15 @@
 import type { CollectionEntry } from 'astro:content';
 import { excerptProblems } from './excerpt-rules.mjs';
 
+// Preview builds report failures as warnings so the preview still renders (see src/content.config.ts).
+const branch = process.env.WORKERS_CI_BRANCH;
+const PREVIEW = Boolean(branch) && branch !== 'main';
+function fail(failures: string[]) {
+  const message = `Pre-publish checks failed:\n${failures.join('\n')}`;
+  if (PREVIEW) console.warn(message);
+  else throw new Error(message);
+}
+
 const TLDR = /^(\*\*)?TL;DR:?(\*\*)?:?\s/;
 const AI_FOOTNOTE = /AI-edited and fact-checked/;
 
@@ -35,9 +44,7 @@ export function checkPosts(entries: CollectionEntry<'posts'>[]) {
   const failures = entries
     .filter((e) => e.data.draft !== true)
     .flatMap((e) => postProblems(e).map((p) => `  - src/content/posts/${e.id}.md: ${p}`));
-  if (failures.length) {
-    throw new Error(`Pre-publish checks failed:\n${failures.join('\n')}`);
-  }
+  if (failures.length) fail(failures);
   return entries;
 }
 
@@ -48,8 +55,6 @@ export function checkExcerpts(entries: CollectionEntry<'excerpts'>[]) {
     .flatMap((e) =>
       excerptProblems(e.body ?? '', e.data.source).map((p: string) => `  - src/content/excerpts/${e.id}.md: ${p}`),
     );
-  if (failures.length) {
-    throw new Error(`Pre-publish checks failed:\n${failures.join('\n')}`);
-  }
+  if (failures.length) fail(failures);
   return entries;
 }
