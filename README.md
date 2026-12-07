@@ -38,3 +38,9 @@ Node 22 (see `.node-version`).
 Optional everywhere: `draft: true` (never published). Agents publishing posts: see `AGENTS.md`. Schemas live in `src/content.config.ts`.
 If any file's frontmatter is wrong, `npm run build` fails, Cloudflare does not deploy, and the live site stays as it was.
 The file name becomes the URL, e.g. `posts/small-steps-compound.md` → `/writing/small-steps-compound/`.
+
+## License
+
+Code is [MIT](LICENSE). Posts, commentary in excerpts and other site copy are
+[CC BY-SA 4.0](LICENSE-CONTENT). Text quoted in excerpts belongs to its original
+authors and is covered by neither; see `LICENSE-CONTENT` for the other exceptions.
