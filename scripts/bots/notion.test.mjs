@@ -1,7 +1,7 @@
 // Run with: node --test scripts/bots/
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { slugify, cleanMarkdown, buildFile, readProps } from './notion.mjs';
+import { slugify, cleanMarkdown, buildFile, readProps, firstLink } from './notion.mjs';
 
 test('slugify', () => {
   assert.equal(slugify('Working well with a new manager'), 'working-well-with-a-new-manager');
@@ -51,4 +51,10 @@ test('buildFile for an excerpt', () => {
   assert.equal(f.path, 'src/content/excerpts/small-steps.md');
   assert.match(f.content, /source:\n  title: ""\n  site: ""\n  url: "https:\/\/example.com\/a"\n/);
   assert.deepEqual(f.missing, ['source.title', 'source.author', 'source.site']);
+});
+
+test('firstLink finds the article link at the top of a clipped page', () => {
+  assert.equal(firstLink('I loved this [article](https://example.com/a-b/), see.\n\n> q'), 'https://example.com/a-b/');
+  assert.equal(firstLink('https://example.com/x.\nmore https://other.org'), 'https://example.com/x');
+  assert.equal(firstLink('no link here'), undefined);
 });

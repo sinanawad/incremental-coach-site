@@ -69,6 +69,13 @@ export async function setStatus(pageId, status, { pr, error } = {}) {
 const plain = (rich = []) => rich.map((t) => t.plain_text ?? '').join('').trim();
 
 /** Reads the properties this pipeline uses into plain values (missing ones are undefined). */
+// First http(s) link in the page body (bare or inside a Markdown link). The Web Clipper puts the
+// article link at the top of the page and fills no columns, so this stands in for an empty URL column.
+export function firstLink(body) {
+  const m = body.match(/https?:\/\/[^\s<>()\[\]"']+/);
+  return m ? m[0].replace(/[.,;:!?]+$/, '') : undefined;
+}
+
 export function readProps(page) {
   const p = page.properties ?? {};
   const get = (name) => p[name];

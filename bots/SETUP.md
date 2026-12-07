@@ -76,3 +76,4 @@ and reports which PRs are ready. Nothing to install.
 ### 6. Notion Web Clipper
 
 Install it in your browser (Chrome or Safari) and on your phone (share menu). Clip articles into the **Excerpts** database.
+The clipper fills no columns; it puts the article link at the top of the page. If the **URL** column is empty, the bot uses the first link in the page.

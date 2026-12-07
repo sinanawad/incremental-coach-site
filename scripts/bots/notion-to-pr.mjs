@@ -8,7 +8,7 @@
 import { execFileSync } from 'node:child_process';
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { dirname } from 'node:path';
-import { COLLECTIONS, donePages, pageMarkdown, setStatus, readProps, cleanMarkdown, buildFile } from './notion.mjs';
+import { COLLECTIONS, firstLink, donePages, pageMarkdown, setStatus, readProps, cleanMarkdown, buildFile } from './notion.mjs';
 import { excerptProblems } from '../../src/lib/excerpt-rules.mjs';
 
 const REPO = process.env.GITHUB_REPOSITORY || 'sinanawad/incremental-coach-site';
@@ -64,10 +64,11 @@ async function handle(kind, page) {
   const props = readProps(page);
   if (props.pr) return console.log(`skip ${page.id}: already has a PR (${props.pr})`);
   if (!props.title) throw new Error('The page has no title.');
-  if (kind === 'excerpts' && !props.url) throw new Error('URL is empty: add the article link.');
 
   const md = await pageMarkdown(page.id);
   const { body, warnings } = cleanMarkdown(md.markdown ?? '', { truncated: md.truncated });
+  if (kind === 'excerpts' && !props.url) props.url = firstLink(body);
+  if (kind === 'excerpts' && !props.url) throw new Error('No article link: add it to the URL column or the top of the page.');
   if (kind === 'excerpts') {
     // Before anything is committed: the repo is public, so an untrimmed clip must never reach a branch.
     const problems = excerptProblems(body, { url: props.url, access: props.sourceAccess });
