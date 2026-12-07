@@ -16,11 +16,11 @@ const entries = all.slice(0, STREAM_PAGE_SIZE);
     : <p class="empty">Nothing published yet. The first post is on its way.</p>}
 </Base>
 <style>
-.intro{margin:56px 0 40px;max-width:64ch;font-size:15.5px;line-height:1.6;color:var(--muted)}
-.intro img{float:left;width:48px;height:48px;border-radius:50%;margin:2px 14px 0 0;shape-outside:circle(50%)}
+.intro{margin:56px 0 40px;max-width:760px;padding:22px 26px;background:var(--bg-raise);border:1px solid var(--rule);border-left:3px solid var(--amber);border-radius:6px;font-size:15.5px;line-height:1.6;color:var(--muted)}
+.intro img{float:left;width:48px;height:48px;border-radius:50%;margin:2px 14px 0 0}
 .intro p+p{margin-top:8px}
 .intro a{color:var(--soft-text);border-bottom:1px solid var(--rule)}
 .intro a:hover{color:var(--amber);border-bottom-color:var(--amber)}
 .intro::after{content:"";display:block;clear:both}
-@media (max-width:700px){.intro{margin:28px 0 28px;font-size:15px}}
+@media (max-width:700px){.intro{margin:28px 0 28px;padding:18px 18px;font-size:15px}}
 </style>
