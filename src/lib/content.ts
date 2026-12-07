@@ -57,13 +57,46 @@ export const span = (start: Date, end?: Date) => {
   return a === b ? a : `${a}–${b}`;
 };
 
-/** Posts and excerpts in one newest-first list, for the home page stream. */
-export async function stream() {
-  const posts = (await postsByDate()).map((item) => ({ kind: 'post' as const, item }));
-  const excerpts = (await excerptsByDate()).map((item) => ({ kind: 'excerpt' as const, item }));
+/** Which entries a stream shows: everything (home), only posts (/writing/) or only excerpts (/excerpts/). */
+export type StreamFilter = 'all' | 'post' | 'excerpt';
+/** First page of each filtered stream; older pages continue at <base>page/2/, <base>page/3/… */
+export const STREAM_BASE: Record<StreamFilter, string> = { all: '/', post: '/writing/', excerpt: '/excerpts/' };
+
+/** Posts and excerpts in one newest-first list, for the home page stream; `filter` keeps one kind. */
+export async function stream(filter: StreamFilter = 'all') {
+  const posts = filter === 'excerpt' ? [] : (await postsByDate()).map((item) => ({ kind: 'post' as const, item }));
+  const excerpts = filter === 'post' ? [] : (await excerptsByDate()).map((item) => ({ kind: 'excerpt' as const, item }));
   return [...posts, ...excerpts].sort((a, b) => b.item.data.date.valueOf() - a.item.data.date.valueOf());
 }
 export type StreamEntry = Awaited<ReturnType<typeof stream>>[number];
 
-/** Entries per page on the home stream; older entries continue at /page/2/, /page/3/… */
+/** Entries per page on a stream. */
 export const STREAM_PAGE_SIZE = 10;
+
+/** Page 1 of a stream: its entries and the link to page 2, if any. */
+export async function streamFirstPage(filter: StreamFilter) {
+  const all = await stream(filter);
+  return {
+    entries: all.slice(0, STREAM_PAGE_SIZE),
+    older: all.length > STREAM_PAGE_SIZE ? `${STREAM_BASE[filter]}page/2/` : undefined,
+  };
+}
+
+/** getStaticPaths for pages 2… of a stream, at <base>page/N/. */
+export async function streamPagePaths(filter: StreamFilter) {
+  const all = await stream(filter);
+  const base = STREAM_BASE[filter];
+  const pages = Math.ceil(all.length / STREAM_PAGE_SIZE);
+  return Array.from({ length: Math.max(0, pages - 1) }, (_, i) => {
+    const n = i + 2;
+    return {
+      params: { page: String(n) },
+      props: {
+        n,
+        entries: all.slice((n - 1) * STREAM_PAGE_SIZE, n * STREAM_PAGE_SIZE),
+        newer: n === 2 ? base : `${base}page/${n - 1}/`,
+        older: n < pages ? `${base}page/${n + 1}/` : undefined,
+      },
+    };
+  });
+}

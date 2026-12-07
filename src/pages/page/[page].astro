@@ -1,27 +1,7 @@
 ---
 // Older pages of the home stream: /page/2/, /page/3/… (page 1 is the home page).
-import Base from '../../layouts/Base.astro';
-import Stream from '../../components/Stream.astro';
-import { stream, STREAM_PAGE_SIZE } from '../../lib/content';
-export async function getStaticPaths() {
-  const all = await stream();
-  const pages = Math.ceil(all.length / STREAM_PAGE_SIZE);
-  return Array.from({ length: Math.max(0, pages - 1) }, (_, i) => {
-    const n = i + 2;
-    return {
-      params: { page: String(n) },
-      props: {
-        n,
-        entries: all.slice((n - 1) * STREAM_PAGE_SIZE, n * STREAM_PAGE_SIZE),
-        newer: n === 2 ? '/' : `/page/${n - 1}/`,
-        older: n < pages ? `/page/${n + 1}/` : undefined,
-      },
-    };
-  });
-}
-const { n, entries, newer, older } = Astro.props;
+import StreamPage from '../../components/StreamPage.astro';
+import { streamPagePaths } from '../../lib/content';
+export const getStaticPaths = () => streamPagePaths('all');
 ---
-<Base title={`Page ${n} · incremental.coach`}>
-  <h1 class="page-title">Page {n}</h1>
-  <Stream entries={entries} newer={newer} older={older} />
-</Base>
+<StreamPage filter="all" label="" {...Astro.props} />

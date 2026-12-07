@@ -1,13 +1,15 @@
 ---
 import Base from '../../layouts/Base.astro';
-import ExcerptCard from '../../components/ExcerptCard.astro';
-import { excerptsByDate } from '../../lib/content';
-const items = await excerptsByDate();
+import Stream from '../../components/Stream.astro';
+import StreamFilter from '../../components/StreamFilter.astro';
+import { streamFirstPage } from '../../lib/content';
+const { entries, older } = await streamFirstPage('excerpt');
 ---
 <Base title="Excerpts · incremental.coach" description="Passages from other people's writing, with my notes.">
   <h1 class="page-title">Excerpts</h1>
   <p class="page-intro">Short passages from other people's writing, with my notes. Every quote links to the original.</p>
-  {items.length > 0
-    ? <div class="exgrid">{items.map((e) => <ExcerptCard excerpt={e} />)}</div>
+  <StreamFilter active="excerpt" />
+  {entries.length > 0
+    ? <Stream entries={entries} older={older} />
     : <p class="empty">No excerpts yet.</p>}
 </Base>

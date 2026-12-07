@@ -1,0 +1,14 @@
+---
+// Pages 2… of a stream (home, posts or excerpts), with the filter on top.
+import Base from '../layouts/Base.astro';
+import Stream from './Stream.astro';
+import StreamFilter from './StreamFilter.astro';
+import type { StreamEntry, StreamFilter as Filter } from '../lib/content';
+interface Props { filter: Filter; label: string; n: number; entries: StreamEntry[]; newer?: string; older?: string }
+const { filter, label, n, entries, newer, older } = Astro.props;
+---
+<Base title={`${label}Page ${n} · incremental.coach`}>
+  <h1 class="page-title">{label}Page {n}</h1>
+  <StreamFilter active={filter} />
+  <Stream entries={entries} newer={newer} older={older} />
+</Base>
