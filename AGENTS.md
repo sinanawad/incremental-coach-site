@@ -42,6 +42,17 @@ draft: false            # true = committed but not published
 
 Run `npm run build` before committing. It checks the frontmatter, the TL;DR, the tag rules and the footnote, and names the file and rule that failed.
 
+## Excerpts
+
+`src/content/excerpts/<slug>.md`: passages from someone else's article with Sinan's notes. They are published under the quotation exception (EU, Bulgaria) and fair use (US), so the build (`src/lib/excerpt-rules.mjs`) enforces:
+
+- `source.author` (or `"unknown"` if the article names none), `source.title`, `source.site`, and `source.url` pointing to the original publisher (no archives or paywall bypassers).
+- Quotes are `>` blockquotes: at most 100 words each and 300 in total; for `source.access: paywalled`, one quote of at most 50 words. `source.access: cc` (with `source.license`) lifts the length limits.
+- Sinan's own words (notes and summary) are at least as many as the quoted words. If not, shorten or drop quotes; an excerpt with only Sinan's summary and the link is fine.
+- No images, and at most 1,000 words in total.
+
+Do not shorten, reword or choose quotes yourself; report which limit failed.
+
 ## Publishing
 
 - **Default: one PR per post.** Branch `post/<slug>` (excerpts: `excerpt/<slug>`), commit message `Publish: <slug>`, a short description of what the post is and what you changed. Sinan reviews and merges; merging deploys. No preview links and no links to agent sessions in the PR or commits. Give the preview link to Sinan directly instead.

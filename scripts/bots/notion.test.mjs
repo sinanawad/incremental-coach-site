@@ -50,5 +50,5 @@ test('buildFile for an excerpt', () => {
   const f = buildFile('excerpts', readProps(page), 'Quote.\n', { today: '2026-12-06' });
   assert.equal(f.path, 'src/content/excerpts/small-steps.md');
   assert.match(f.content, /source:\n  title: ""\n  site: ""\n  url: "https:\/\/example.com\/a"\n/);
-  assert.deepEqual(f.missing, ['source.title', 'source.site']);
+  assert.deepEqual(f.missing, ['source.title', 'source.author', 'source.site']);
 });

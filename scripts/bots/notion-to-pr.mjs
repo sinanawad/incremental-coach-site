@@ -9,6 +9,7 @@ import { execFileSync } from 'node:child_process';
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { dirname } from 'node:path';
 import { COLLECTIONS, donePages, pageMarkdown, setStatus, readProps, cleanMarkdown, buildFile } from './notion.mjs';
+import { excerptProblems } from '../../src/lib/excerpt-rules.mjs';
 
 const REPO = process.env.GITHUB_REPOSITORY || 'sinanawad/incremental-coach-site';
 const DRY = process.env.DRY_RUN === '1';
@@ -34,6 +35,16 @@ async function github(path, { method = 'GET', body } = {}) {
   return res.json();
 }
 
+// Sinan ticks these before merging an excerpt (the build checks quote lengths; these it cannot check).
+const EXCERPT_CHECKLIST = [
+  'Before merging (the build already checks quote lengths, author, images and the source URL):',
+  '- [ ] I comment on each quote (agree, disagree, compare, apply); no quote is there for its own sake.',
+  '- [ ] Quotes are word for word; cuts are marked with […].',
+  '- [ ] A reader would still need the original for the full argument.',
+  '- [ ] The link goes to the original publisher, and I could read the article lawfully.',
+  '- [ ] If the article is paywalled or its site forbids quoting: `source.access` is `paywalled`, or I dropped the quotes.',
+];
+
 function prBody(pageId, kind, props, warnings, missing) {
   const what = kind === 'posts' ? 'post' : 'excerpt';
   const lines = [
@@ -44,6 +55,7 @@ function prBody(pageId, kind, props, warnings, missing) {
   ];
   if (missing.length) lines.push('', `Missing: ${missing.join(', ')}.`);
   if (warnings.length) lines.push('', 'Needs attention:', ...warnings.map((w) => `- ${w}`));
+  if (kind === 'excerpts') lines.push('', ...EXCERPT_CHECKLIST);
   return lines.join('\n');
 }
 
@@ -56,6 +68,11 @@ async function handle(kind, page) {
 
   const md = await pageMarkdown(page.id);
   const { body, warnings } = cleanMarkdown(md.markdown ?? '', { truncated: md.truncated });
+  if (kind === 'excerpts') {
+    // Before anything is committed: the repo is public, so an untrimmed clip must never reach a branch.
+    const problems = excerptProblems(body, { url: props.url, access: props.sourceAccess });
+    if (problems.length) throw new Error(`Excerpt not committed: ${problems.join('; ')}.`);
+  }
   const file = buildFile(kind, props, body, { today });
   if (!file.slug) throw new Error('The title gives an empty file name; use letters or digits.');
   const branch = `${cfg.branchPrefix}${file.slug}`;

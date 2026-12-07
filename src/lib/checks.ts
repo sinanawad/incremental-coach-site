@@ -2,6 +2,7 @@
 // They run during `npm run build`; any failure stops the build, so the live site stays unchanged.
 // Drafts (`draft: true`) are not checked, so work in progress can be committed.
 import type { CollectionEntry } from 'astro:content';
+import { excerptProblems } from './excerpt-rules.mjs';
 
 const TLDR = /^(\*\*)?TL;DR:?(\*\*)?:?\s/;
 const AI_FOOTNOTE = /AI-edited and fact-checked/;
@@ -34,6 +35,19 @@ export function checkPosts(entries: CollectionEntry<'posts'>[]) {
   const failures = entries
     .filter((e) => e.data.draft !== true)
     .flatMap((e) => postProblems(e).map((p) => `  - src/content/posts/${e.id}.md: ${p}`));
+  if (failures.length) {
+    throw new Error(`Pre-publish checks failed:\n${failures.join('\n')}`);
+  }
+  return entries;
+}
+
+/** Excerpts: quote limits, own words vs quotes, no images, original source URL (src/lib/excerpt-rules.mjs). */
+export function checkExcerpts(entries: CollectionEntry<'excerpts'>[]) {
+  const failures = entries
+    .filter((e) => e.data.draft !== true)
+    .flatMap((e) =>
+      excerptProblems(e.body ?? '', e.data.source).map((p: string) => `  - src/content/excerpts/${e.id}.md: ${p}`),
+    );
   if (failures.length) {
     throw new Error(`Pre-publish checks failed:\n${failures.join('\n')}`);
   }
