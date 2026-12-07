@@ -75,11 +75,15 @@ function fieldProperty(name, value) {
   return { rich_text: [{ type: 'text', text: { content: String(value).slice(0, 1900) } }] };
 }
 
+const linkText = (url) => ({ rich_text: url ? [{ type: 'text', text: { content: url, link: { url } } }] : [] });
+
 export async function setStatus(pageId, status, { pr, preview, error, fields } = {}) {
   const properties = { Status: { status: { name: status } } };
   for (const [name, value] of Object.entries(fields ?? {})) properties[name] = fieldProperty(name, value);
-  if (pr !== undefined) properties.PR = { url: pr || null };
-  if (preview !== undefined) properties.Preview = { url: preview || null };
+  // PR and Preview are text columns holding a link, so the article URL column is the only URL-type
+  // property: Notion's clipper and share sheet fill an arbitrary URL-type column.
+  if (pr !== undefined) properties.PR = linkText(pr);
+  if (preview !== undefined) properties.Preview = linkText(preview);
   if (error !== undefined) {
     properties.Error = { rich_text: error ? [{ type: 'text', text: { content: error.slice(0, 1900) } }] : [] };
   }
@@ -116,7 +120,7 @@ export function readProps(page) {
     sourceAccess: get('Source access')?.select?.name, // optional Notion select: free | paywalled | cc
     sourceLicense: text('Source license'),
     verdict: text('Verdict'),
-    pr: get('PR')?.url ?? undefined,
+    pr: get('PR')?.url ?? (get('PR')?.type === 'rich_text' ? plain(get('PR').rich_text) || undefined : undefined),
   };
 }
 
