@@ -1,0 +1,18 @@
+---
+// A page of the home stream, with links to newer and older pages.
+import StreamItem from './StreamItem.astro';
+import type { StreamEntry } from '../lib/content';
+interface Props { entries: StreamEntry[]; newer?: string; older?: string }
+const { entries, newer, older } = Astro.props;
+---
+<div class="posts">{entries.map((e) => <StreamItem entry={e} />)}</div>
+{(newer || older) && (
+  <nav class="pager" aria-label="More entries">
+    {newer ? <a href={newer}>Newer entries</a> : <span />}
+    {older && <a href={older}>Older entries</a>}
+  </nav>
+)}
+<style>
+.pager{display:flex;justify-content:space-between;margin-top:18px;font-size:15px;font-weight:600}
+.pager a{color:var(--amber)}
+</style>

@@ -56,3 +56,14 @@ export const span = (start: Date, end?: Date) => {
   const b = year(end);
   return a === b ? a : `${a}–${b}`;
 };
+
+/** Posts and excerpts in one newest-first list, for the home page stream. */
+export async function stream() {
+  const posts = (await postsByDate()).map((item) => ({ kind: 'post' as const, item }));
+  const excerpts = (await excerptsByDate()).map((item) => ({ kind: 'excerpt' as const, item }));
+  return [...posts, ...excerpts].sort((a, b) => b.item.data.date.valueOf() - a.item.data.date.valueOf());
+}
+export type StreamEntry = Awaited<ReturnType<typeof stream>>[number];
+
+/** Entries per page on the home stream; older entries continue at /page/2/, /page/3/… */
+export const STREAM_PAGE_SIZE = 10;
