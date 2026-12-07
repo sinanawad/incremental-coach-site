@@ -72,3 +72,12 @@ test('separateBlocks puts blank lines between Notion blocks but keeps lists and 
   assert.equal(separateBlocks('- a\n- b\nText'), '- a\n- b\n\nText');
   assert.equal(separateBlocks('```\nx\ny\n```'), '```\nx\ny\n```');
 });
+
+test('readProps reads the PR link from a text column', () => {
+  const page = { properties: {
+    Title: { type: 'title', title: [{ plain_text: 'T' }] },
+    PR: { type: 'rich_text', rich_text: [{ plain_text: 'https://github.com/o/r/pull/1' }] },
+    Tags: { type: 'multi_select', multi_select: [] },
+  } };
+  assert.equal(readProps(page).pr, 'https://github.com/o/r/pull/1');
+});
