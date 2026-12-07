@@ -13,10 +13,12 @@ const KIND = { role: 'Role', project: 'Project', talk: 'Talk' } as const;
   <div class="history">
     {items.map((i) => (
       <article class="role">
-        <span class="yr">{span(i.data.start, i.data.end)}</span>
+        <div class="side">
+          <span class="yr">{span(i.data.start, i.data.end)}</span>
+          <p class="org">{i.data.organisation ? <OrgLogo name={i.data.organisation} logo={i.data.logo} /> : KIND[i.data.kind]}</p>
+        </div>
         <div>
           <h2><a href={`/portfolio/${i.id}/`}>{i.data.title}</a></h2>
-          <p class="org">{i.data.organisation ? <OrgLogo name={i.data.organisation} logo={i.data.logo} /> : KIND[i.data.kind]}</p>
           <p class="summary">{i.data.summary}</p>
           {i.data.stack.length > 0 && <p class="more">{i.data.stack.join(' · ')}</p>}
         </div>
@@ -25,5 +27,8 @@ const KIND = { role: 'Role', project: 'Project', talk: 'Talk' } as const;
   </div>
 </Base>
 <style>
+.side{display:flex;flex-direction:column;align-items:flex-start;gap:10px}
+.side .org{margin-top:0}
+@media (max-width:700px){.side{gap:6px;margin-bottom:8px}}
 .ai-note{color:var(--muted);font-size:14px;margin:-4px 0 28px}
 </style>
