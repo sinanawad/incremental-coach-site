@@ -14,7 +14,6 @@ on:
 
 permissions:
   contents: read # the default token is not used for writes; the publisher App token is
-  id-token: write # GitHub OIDC token, exchanged for a short-lived Claude API token (workload identity federation)
 
 concurrency:
   group: notion-to-pr
@@ -55,12 +54,6 @@ jobs:
         env:
           NOTION_TOKEN: ${{ secrets.NOTION_TOKEN }}
           GH_TOKEN: ${{ steps.app.outputs.token }}
-          # Claude API via workload identity federation: no API key is stored. ai-edit.mjs writes a fresh
-          # GitHub OIDC token (audience https://api.anthropic.com) to this file before each request.
-          ANTHROPIC_FEDERATION_RULE_ID: ${{ vars.ANTHROPIC_FEDERATION_RULE_ID }}
-          ANTHROPIC_ORGANIZATION_ID: ${{ vars.ANTHROPIC_ORGANIZATION_ID }}
-          ANTHROPIC_SERVICE_ACCOUNT_ID: ${{ vars.ANTHROPIC_SERVICE_ACCOUNT_ID }}
-          ANTHROPIC_WORKSPACE_ID: ${{ vars.ANTHROPIC_WORKSPACE_ID }}
-          ANTHROPIC_IDENTITY_TOKEN_FILE: ${{ runner.temp }}/claude-oidc.jwt
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           DRY_RUN: ${{ inputs.dry_run && '1' || '0' }}
         run: node scripts/bots/notion-to-pr.mjs

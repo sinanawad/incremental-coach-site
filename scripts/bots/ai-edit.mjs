@@ -5,7 +5,7 @@
 // - the title is never changed (it names the file and branch); a suggestion goes in the PR comment,
 // - a typo fix must match exactly once, stay short and close to the original, and never touch a quote.
 import Anthropic from '@anthropic-ai/sdk';
-import { readFileSync, writeFileSync } from 'node:fs';
+import { readFileSync } from 'node:fs';
 import { slugify } from './notion.mjs';
 
 export const MODEL = 'claude-opus-5-5';
@@ -62,24 +62,6 @@ Return JSON only, following the schema. Use "" for a field you leave empty.
 The site's publishing instructions (AGENTS.md) follow for context:
 `;
 
-// Authentication: workload identity federation from GitHub Actions. The SDK reads the ANTHROPIC_FEDERATION_RULE_ID,
-// ANTHROPIC_ORGANIZATION_ID, ANTHROPIC_SERVICE_ACCOUNT_ID, ANTHROPIC_WORKSPACE_ID and ANTHROPIC_IDENTITY_TOKEN_FILE
-// variables and exchanges the GitHub OIDC token for a short-lived Claude token. GitHub's token lasts about 5 minutes,
-// so a fresh one is written before every request. (ANTHROPIC_API_KEY, if set, would take precedence.)
-export function claudeConfigured() {
-  return Boolean(process.env.ANTHROPIC_API_KEY || (process.env.ANTHROPIC_FEDERATION_RULE_ID && process.env.ANTHROPIC_ORGANIZATION_ID && process.env.ANTHROPIC_IDENTITY_TOKEN_FILE));
-}
-
-async function refreshIdentityToken() {
-  const { ACTIONS_ID_TOKEN_REQUEST_URL: url, ACTIONS_ID_TOKEN_REQUEST_TOKEN: bearer, ANTHROPIC_IDENTITY_TOKEN_FILE: file } = process.env;
-  if (!url || !bearer || !file) return;
-  const res = await fetch(`${url}&audience=${encodeURIComponent('https://api.anthropic.com')}`, {
-    headers: { Authorization: `Bearer ${bearer}` },
-  });
-  if (!res.ok) throw new Error(`GitHub OIDC token request failed: ${res.status}`);
-  writeFileSync(file, (await res.json()).value, { mode: 0o600 });
-}
-
 /** Fetches the article and returns its metadata and plain text, or null if it cannot be read. */
 export async function fetchArticle(url) {
   try {
@@ -108,11 +90,7 @@ export async function fetchArticle(url) {
 }
 
 /** Asks Claude for the edit. Throws on API errors or a refusal. */
-export async function requestEdit({ kind, props, body, existingTags, article }, client) {
-  if (!client) {
-    await refreshIdentityToken();
-    client = new Anthropic();
-  }
+export async function requestEdit({ kind, props, body, existingTags, article }, client = new Anthropic()) {
   const agents = readFileSync(new URL('../../AGENTS.md', import.meta.url), 'utf8');
   const input = {
     kind: kind === 'posts' ? 'post' : 'excerpt',
