@@ -1,9 +1,9 @@
 ---
 import Base from '../layouts/Base.astro';
 import Stream from '../components/Stream.astro';
-import { stream, STREAM_PAGE_SIZE } from '../lib/content';
-const all = await stream();
-const entries = all.slice(0, STREAM_PAGE_SIZE);
+import StreamFilter from '../components/StreamFilter.astro';
+import { streamFirstPage } from '../lib/content';
+const { entries, older } = await streamFirstPage('all');
 ---
 <Base title="incremental.coach">
   <section class="intro">
@@ -11,8 +11,9 @@ const entries = all.slice(0, STREAM_PAGE_SIZE);
     <p>I'm Sinan Awad, a software and technology enthusiast with nearly thirty years of building software and the teams that build it. I believe people improve the way athletes do: in small increments, practised often, with patience.</p>
     <p>This site is mostly my own notebook: what I learn about leading teams, coaching and the technical side of the work, and passages from other people's writing that I want to keep. <a href="/about/">More about me</a></p>
   </section>
+  <StreamFilter active="all" />
   {entries.length > 0
-    ? <Stream entries={entries} older={all.length > STREAM_PAGE_SIZE ? '/page/2/' : undefined} />
+    ? <Stream entries={entries} older={older} />
     : <p class="empty">Nothing published yet. The first post is on its way.</p>}
 </Base>
 <style>

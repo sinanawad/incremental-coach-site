@@ -1,0 +1,7 @@
+---
+// Older pages of the excerpts stream: /excerpts/page/2/, /excerpts/page/3/…
+import StreamPage from '../../../components/StreamPage.astro';
+import { streamPagePaths } from '../../../lib/content';
+export const getStaticPaths = () => streamPagePaths('excerpt');
+---
+<StreamPage filter="excerpt" label="Excerpts · " {...Astro.props} />

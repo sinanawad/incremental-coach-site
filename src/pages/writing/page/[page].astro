@@ -1,0 +1,7 @@
+---
+// Older pages of the posts stream: /writing/page/2/, /writing/page/3/…
+import StreamPage from '../../../components/StreamPage.astro';
+import { streamPagePaths } from '../../../lib/content';
+export const getStaticPaths = () => streamPagePaths('post');
+---
+<StreamPage filter="post" label="Writing · " {...Astro.props} />

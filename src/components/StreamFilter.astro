@@ -1,0 +1,22 @@
+---
+// All / Posts / Excerpts switch above a stream. Each option is a link to its own stream,
+// so paging works without JavaScript.
+import { STREAM_BASE, type StreamFilter } from '../lib/content';
+interface Props { active: StreamFilter }
+const { active } = Astro.props;
+const options: { k: StreamFilter; label: string }[] = [
+  { k: 'all', label: 'All' },
+  { k: 'post', label: 'Posts' },
+  { k: 'excerpt', label: 'Excerpts' },
+];
+---
+<nav class="seg" aria-label="Show">
+  {options.map((o) => <a href={STREAM_BASE[o.k]} aria-current={active === o.k ? 'page' : undefined}>{o.label}</a>)}
+</nav>
+<style>
+.seg{display:flex;width:max-content;margin:0 0 8px;padding:4px;gap:4px;background:var(--bg-raise);border:1px solid var(--rule);border-radius:999px;font-size:14.5px;font-weight:600}
+.seg a{display:flex;align-items:center;min-height:36px;padding:0 20px;border-radius:999px;color:var(--muted)}
+.seg a:hover{color:var(--text)}
+.seg a[aria-current]{background:var(--amber);color:#14161C}
+@media (max-width:700px){.seg{width:100%}.seg a{flex:1;justify-content:center;padding:0}}
+</style>

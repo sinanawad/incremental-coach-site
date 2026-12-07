@@ -1,13 +1,15 @@
 ---
 import Base from '../../layouts/Base.astro';
-import PostRow from '../../components/PostRow.astro';
-import { postsByDate } from '../../lib/content';
-const posts = await postsByDate();
+import Stream from '../../components/Stream.astro';
+import StreamFilter from '../../components/StreamFilter.astro';
+import { streamFirstPage } from '../../lib/content';
+const { entries, older } = await streamFirstPage('post');
 ---
 <Base title="Writing · incremental.coach" description="Posts on soft skills, coaching and technical leadership.">
   <h1 class="page-title">Writing</h1>
   <p class="page-intro">Soft skills, coaching and the technical side of leading teams, one small step at a time.</p>
-  {posts.length > 0
-    ? <div class="posts">{posts.map((p) => <PostRow post={p} level={2} />)}</div>
+  <StreamFilter active="post" />
+  {entries.length > 0
+    ? <Stream entries={entries} older={older} />
     : <p class="empty">No posts yet. The first one is on its way.</p>}
 </Base>
