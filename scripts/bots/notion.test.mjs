@@ -1,7 +1,7 @@
 // Run with: node --test scripts/bots/
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { slugify, cleanMarkdown, buildFile, readProps, previewUrl } from './notion.mjs';
+import { slugify, cleanMarkdown, buildFile, readProps, previewUrl, firstLink } from './notion.mjs';
 
 test('slugify', () => {
   assert.equal(slugify('Working well with a new manager'), 'working-well-with-a-new-manager');
@@ -59,4 +59,10 @@ test('previewUrl follows the Workers Builds branch alias', () => {
   assert.equal(previewUrl('excerpts', 'excerpt/a-b', 'a-b'),
     'https://excerpt-a-b-incremental-coach.sinan-640.workers.dev/excerpts/a-b/');
   assert.equal(previewUrl('posts', `post/${'x'.repeat(50)}`, 'x'), null);
+});
+
+test('firstLink finds the article link at the top of a clipped page', () => {
+  assert.equal(firstLink('I loved this [article](https://example.com/a-b/), see.\n\n> q'), 'https://example.com/a-b/');
+  assert.equal(firstLink('https://example.com/x.\nmore https://other.org'), 'https://example.com/x');
+  assert.equal(firstLink('no link here'), undefined);
 });
