@@ -1,0 +1,54 @@
+// Run with: node --test scripts/bots/
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { slugify, cleanMarkdown, buildFile, readProps } from './notion.mjs';
+
+test('slugify', () => {
+  assert.equal(slugify('Working well with a new manager'), 'working-well-with-a-new-manager');
+  assert.equal(slugify('  Café & crème: 2026!  '), 'cafe-and-creme-2026');
+  assert.equal(slugify('???'), '');
+});
+
+test('cleanMarkdown removes Notion blank blocks and colours, flags Notion-only tags and images', () => {
+  const md = 'Hello {color="blue"}\n<empty-block/>\n\n\n<callout>Note</callout>\n![a](https://x/y.png)';
+  const { body, warnings } = cleanMarkdown(md, { truncated: true });
+  assert.equal(body, 'Hello\n\n<callout>Note</callout>\n![a](https://x/y.png)\n');
+  assert.equal(warnings.length, 3);
+  assert.match(warnings[0], /<callout>/);
+});
+
+const page = {
+  id: 'abc',
+  properties: {
+    Title: { type: 'title', title: [{ plain_text: 'Small steps' }] },
+    Description: { type: 'rich_text', rich_text: [{ plain_text: 'A "quoted" line' }] },
+    Category: { type: 'select', select: { name: 'coaching' } },
+    Tags: { type: 'multi_select', multi_select: [{ name: 'growth' }] },
+    Date: { type: 'date', date: null },
+    URL: { type: 'url', url: 'https://example.com/a' },
+    PR: { type: 'url', url: null },
+  },
+};
+
+test('buildFile for a complete post', () => {
+  const f = buildFile('posts', readProps(page), '**TL;DR:** Hi.\n', { today: '2026-12-06' });
+  assert.equal(f.path, 'src/content/posts/small-steps.md');
+  assert.deepEqual(f.missing, []);
+  assert.equal(
+    f.content,
+    '---\ntitle: "Small steps"\ndescription: "A \\"quoted\\" line"\ndate: 2026-12-06\ncategory: coaching\ntags: [growth]\ndraft: false\n---\n\n**TL;DR:** Hi.\n',
+  );
+});
+
+test('buildFile lists what the editor must add', () => {
+  const props = { ...readProps(page), description: undefined, category: undefined, tags: [] };
+  const f = buildFile('posts', props, 'No summary yet.\n', { today: '2026-12-06' });
+  assert.deepEqual(f.missing, ['description', 'category', 'tags', 'TL;DR first paragraph']);
+});
+
+test('buildFile for an excerpt', () => {
+  const f = buildFile('excerpts', readProps(page), 'Quote.\n', { today: '2026-12-06' });
+  assert.equal(f.path, 'src/content/excerpts/small-steps.md');
+  assert.match(f.content, /source:\n  title: ""\n  site: ""\n  url: "https:\/\/example.com\/a"\n/);
+  assert.deepEqual(f.missing, ['source.title', 'source.author', 'source.site']);
+});

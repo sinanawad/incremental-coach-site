@@ -5,7 +5,7 @@ Cloudflare Worker with static assets only (no Worker script), on the Workers Fre
 
 ## How publishing works
 
-1. A commit lands on `main` (by hand or from the publishing bot).
+1. A commit lands on `main`: by hand, or by merging a PR (posts from Notion arrive as PRs; see `bots/SETUP.md`).
 2. Cloudflare Workers Builds runs `npm run build` (`astro build` into `dist/`).
 3. Workers Builds runs `npx wrangler deploy`, which uploads `dist/` as static assets.
 4. Branches other than `main` get a Preview URL instead of a production deploy.

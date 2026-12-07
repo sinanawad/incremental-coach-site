@@ -1,0 +1,27 @@
+# When a bot PR is merged, set its Notion page to "Published".
+name: Mark published in Notion
+
+on:
+  pull_request:
+    types: [closed]
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  mark:
+    if: github.event.pull_request.merged && (startsWith(github.head_ref, 'post/') || startsWith(github.head_ref, 'excerpt/'))
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version-file: .node-version
+      - env:
+          NOTION_TOKEN: ${{ secrets.NOTION_TOKEN }}
+          PR_BODY: ${{ github.event.pull_request.body }}
+        run: node scripts/bots/mark-published.mjs
