@@ -4,7 +4,8 @@
 // Runs in GitHub Actions (.github/workflows/notion-to-pr.yml) from a checkout of main.
 //
 // Env: NOTION_TOKEN; GH_TOKEN (publisher App installation token); GITHUB_REPOSITORY (owner/name);
-//      ANTHROPIC_API_KEY (edit pass; without it PRs stay drafts for the daily editor).
+//      ANTHROPIC_FEDERATION_RULE_ID etc. (edit pass via workload identity federation; see ai-edit.mjs).
+//      Without them PRs stay drafts for the daily editor.
 //      DRY_RUN=1 prints what would happen and changes nothing.
 // New posts only: a page whose file already exists on main goes to "Needs fix".
 import { execFileSync } from 'node:child_process';
@@ -12,7 +13,7 @@ import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 
 import { dirname } from 'node:path';
 import { COLLECTIONS, firstLink, donePages, pageMarkdown, setStatus, previewUrl, readProps, cleanMarkdown, buildFile } from './notion.mjs';
 import { excerptProblems } from '../../src/lib/excerpt-rules.mjs';
-import { fetchArticle, requestEdit, applyEdit } from './ai-edit.mjs';
+import { claudeConfigured, fetchArticle, requestEdit, applyEdit } from './ai-edit.mjs';
 
 const REPO = process.env.GITHUB_REPOSITORY || 'sinanawad/incremental-coach-site';
 const DRY = process.env.DRY_RUN === '1';
@@ -76,7 +77,7 @@ function existingTags() {
 // Automatic edit pass (scripts/bots/ai-edit.mjs). Returns null when it is off or fails; the PR then
 // stays a draft and the daily Claude editor (bots/EDITOR.md) picks it up.
 async function autoEdit(kind, props, body) {
-  if (!process.env.ANTHROPIC_API_KEY) return { error: 'ANTHROPIC_API_KEY is not set' };
+  if (!claudeConfigured()) return { error: 'the Claude API is not set up (bots/SETUP.md step 3)' };
   try {
     const article = kind === 'excerpts' ? await fetchArticle(props.url) : null;
     const edit = await requestEdit({ kind, props, body, existingTags: existingTags(), article });

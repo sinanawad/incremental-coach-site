@@ -12,8 +12,8 @@ How a Notion page becomes a post:
    It writes the filled-in fields, the PR and the **Preview** link back to Notion and sets the page to **In review**.
    **Needs fix** (with the reason in **Error**) only when Sinan must act: no title, quotes over the legal limits, or a duplicate title.
    Cloudflare builds a preview for every branch, even an incomplete one (missing fields show as "(missing)").
-4. Backup: once a day, a Claude scheduled task edits any PR still left as a draft (edit pass failed or API key
-   missing), following [`EDITOR.md`](EDITOR.md).
+4. Backup: once a day, a Claude scheduled task edits any PR still left as a draft (edit pass failed or Claude API
+   not set up), following [`EDITOR.md`](EDITOR.md).
 5. Sinan opens the Preview link, then approves and merges. [`mark-published.yml`](../.github/workflows/mark-published.yml) sets the Notion page to **Published**.
 
 The Action writes as a GitHub App that can only reach this repo, with Contents and Pull requests write.
@@ -48,9 +48,26 @@ Repo → Settings → Secrets and variables → Actions:
 | Secret | `NOTION_TOKEN` | the Notion token from step 1 |
 | Secret | `PUBLISHER_APP_PRIVATE_KEY` | the whole `.pem` file from step 2 |
 | Variable | `PUBLISHER_APP_ID` | the App ID from step 2 |
-| Secret | `ANTHROPIC_API_KEY` | an API key from [platform.claude.com](https://platform.claude.com) → API keys (pay per use) |
+| Variable | `ANTHROPIC_FEDERATION_RULE_ID` | `fdrl_…` from step 3a |
+| Variable | `ANTHROPIC_ORGANIZATION_ID` | organization ID from step 3a |
+| Variable | `ANTHROPIC_SERVICE_ACCOUNT_ID` | `svac_…` from step 3a |
+| Variable | `ANTHROPIC_WORKSPACE_ID` | `wrkspc_…` from step 3a |
+
+The Claude IDs are identifiers, not secrets. Do **not** add an `ANTHROPIC_API_KEY` secret: it would override federation.
 
 Test: Actions → **Notion to PR** → **Run workflow** with **Dry run** ticked. The log lists what it would do.
+
+### 3a. Claude API access (workload identity federation, no API key)
+
+[platform.claude.com/keys/workload-identity](https://platform.claude.com/keys/workload-identity) → **Connect workload** → **GitHub Actions**:
+
+- Issuer: name `github-actions`, URL `https://token.actions.githubusercontent.com`, keys by discovery.
+- Service account: name `incremental-coach-publisher`.
+- Rule: name `incremental-coach-main`; subject prefix `repo:sinanawad/incremental-coach-site:ref:refs/heads/main`;
+  audience `https://api.anthropic.com`; claim `repository_owner` = `sinanawad`; your workspace; scope `workspace:developer`.
+
+Only workflow runs on `main` (the schedule and manual runs) match, so pull requests and forks can never get a token.
+Failed exchanges show under the page's **History** tab.
 
 ### 4. Protect `main`
 
