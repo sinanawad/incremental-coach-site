@@ -17,6 +17,8 @@ h1,h2,h3{font-weight:700;letter-spacing:-.025em;line-height:1.1}
 .sig .me img{border-radius:50%;object-fit:cover;display:block}
 .sig{display:flex;flex-direction:column;gap:8px}
 .sig .motto{font-family:var(--serif);font-style:italic;font-size:15px}
+.sig .lic{font-size:13px}
+.sig .lic a{border-bottom:1px solid var(--rule)}
 .sig .me{display:inline-flex;align-items:center;gap:8px;vertical-align:middle}
 .sig .me:hover{color:var(--text)}
 .nav a:hover{color:var(--text)}
