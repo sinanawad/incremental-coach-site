@@ -106,7 +106,7 @@ export function slugify(title) {
 }
 
 // Notion Markdown v1 tags that are not standard Markdown. They are left in place and listed
-// in the PR, so the editor (Hermes) or Sinan can turn them into plain Markdown.
+// in the PR, so the editor (daily Claude task) or Sinan can turn them into plain Markdown.
 const NOTION_TAGS = /<(callout|details|summary|columns|column|table|span|mention-[a-z-]+|audio|video|file|pdf|page|database|table_of_contents|synced_block|synced_block_reference|custom-block|unknown)\b/g;
 
 /** Cleans Notion Markdown v1 and returns { body, warnings }. */
@@ -132,7 +132,7 @@ const q = (s) => JSON.stringify(s); // a JSON string is a valid YAML double-quot
 
 /**
  * Builds the content file for one Notion page. Fields that are empty in Notion are left out:
- * the build then fails until the editor (Hermes) proposes them. Returns { path, content, missing }.
+ * the build then fails until the editor (daily Claude task) proposes them. Returns { path, content, missing }.
  */
 export function buildFile(kind, props, body, { today }) {
   const lines = ['---', `title: ${q(props.title)}`];
