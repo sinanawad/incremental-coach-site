@@ -1,8 +1,9 @@
 # Daily editing pass (Claude scheduled task)
 
-The Notion-to-PR Action opens a **draft PR** per Notion page marked Done, on a branch `post/<slug>` or
-`excerpt/<slug>`, with one Markdown file. Once a day a Claude scheduled task in Sinan's Claude project runs this
-procedure: it edits each of those PRs following `AGENTS.md` and marks them ready for Sinan's review.
+The Notion-to-PR Action opens a PR per Notion page marked Done, on a branch `post/<slug>` or `excerpt/<slug>`,
+and its edit pass (`scripts/bots/ai-edit.mjs`) usually edits it and marks it ready straight away. A PR stays a
+**draft** only when that pass failed or could not fill everything. Once a day a Claude scheduled task in Sinan's
+Claude project runs this procedure as a backup: it edits each remaining draft following `AGENTS.md` and marks it ready.
 
 The task runs in a Claude cloud session, so its GitHub actions are made under Sinan's account (the session's
 GitHub proxy does not allow acting as the GitHub App). The PRs themselves stay authored by the App, so Sinan can approve them.
@@ -49,7 +50,7 @@ GitHub's GraphQL API is not available in cloud sessions: use `gh api` REST calls
    7. Mark it ready: `gh api -X POST repos/sinanawad/incremental-coach-site/pulls/<number>/ccr/ready_for_review`
       (the cloud session's route for this GraphQL-only action; elsewhere use `gh pr ready <number>`).
 4. `git switch --detach origin/main`. Final message: which PRs are ready for review (with links and their preview
-   URLs from the Cloudflare comment), and any left as draft and why.
+   URLs from the Notion row's Preview column), and any left as draft and why.
 
 ## Pitfalls
 

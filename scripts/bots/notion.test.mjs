@@ -1,7 +1,7 @@
 // Run with: node --test scripts/bots/
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { slugify, cleanMarkdown, buildFile, readProps } from './notion.mjs';
+import { slugify, cleanMarkdown, buildFile, readProps, previewUrl, firstLink, separateBlocks } from './notion.mjs';
 
 test('slugify', () => {
   assert.equal(slugify('Working well with a new manager'), 'working-well-with-a-new-manager');
@@ -12,7 +12,7 @@ test('slugify', () => {
 test('cleanMarkdown removes Notion blank blocks and colours, flags Notion-only tags and images', () => {
   const md = 'Hello {color="blue"}\n<empty-block/>\n\n\n<callout>Note</callout>\n![a](https://x/y.png)';
   const { body, warnings } = cleanMarkdown(md, { truncated: true });
-  assert.equal(body, 'Hello\n\n<callout>Note</callout>\n![a](https://x/y.png)\n');
+  assert.equal(body, 'Hello\n\n<callout>Note</callout>\n\n![a](https://x/y.png)\n');
   assert.equal(warnings.length, 3);
   assert.match(warnings[0], /<callout>/);
 });
@@ -51,4 +51,24 @@ test('buildFile for an excerpt', () => {
   assert.equal(f.path, 'src/content/excerpts/small-steps.md');
   assert.match(f.content, /source:\n  title: ""\n  site: ""\n  url: "https:\/\/example.com\/a"\n/);
   assert.deepEqual(f.missing, ['source.title', 'source.author', 'source.site']);
+});
+
+test('previewUrl follows the Workers Builds branch alias', () => {
+  assert.equal(previewUrl('posts', 'post/notion-test', 'notion-test'),
+    'https://post-notion-test-incremental-coach.sinan-640.workers.dev/writing/notion-test/');
+  assert.equal(previewUrl('excerpts', 'excerpt/a-b', 'a-b'),
+    'https://excerpt-a-b-incremental-coach.sinan-640.workers.dev/excerpts/a-b/');
+  assert.equal(previewUrl('posts', `post/${'x'.repeat(50)}`, 'x'), null);
+});
+
+test('firstLink finds the article link at the top of a clipped page', () => {
+  assert.equal(firstLink('I loved this [article](https://example.com/a-b/), see.\n\n> q'), 'https://example.com/a-b/');
+  assert.equal(firstLink('https://example.com/x.\nmore https://other.org'), 'https://example.com/x');
+  assert.equal(firstLink('no link here'), undefined);
+});
+
+test('separateBlocks puts blank lines between Notion blocks but keeps lists and code together', () => {
+  assert.equal(separateBlocks('Para one.\nPara two.\n> q1\n> q2'), 'Para one.\n\nPara two.\n\n> q1\n\n> q2');
+  assert.equal(separateBlocks('- a\n- b\nText'), '- a\n- b\n\nText');
+  assert.equal(separateBlocks('```\nx\ny\n```'), '```\nx\ny\n```');
 });

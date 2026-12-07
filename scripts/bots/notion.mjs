@@ -55,9 +55,31 @@ export async function pageMarkdown(pageId) {
 }
 
 /** Sets Status (and optionally PR / Error) on a Notion page. */
-export async function setStatus(pageId, status, { pr, error } = {}) {
+// Workers Builds preview of a branch: https://<branch alias>-<worker>.<subdomain>.workers.dev
+// Alias = branch with "/" as "-". Cloudflare limits alias + "-" + worker name to 63 characters
+// (developers.cloudflare.com/workers/configuration/previews/); longer branches get no link.
+const WORKER = 'incremental-coach';
+const WORKERS_SUBDOMAIN = 'sinan-640';
+
+export function previewUrl(kind, branch, slug) {
+  const alias = branch.toLowerCase().replace(/[^a-z0-9-]/g, '-');
+  if (`${alias}-${WORKER}`.length > 63) return null;
+  const section = kind === 'posts' ? 'writing' : 'excerpts';
+  return `https://${alias}-${WORKER}.${WORKERS_SUBDOMAIN}.workers.dev/${section}/${slug}/`;
+}
+
+// Notion property shapes for the fields the edit pass writes back (column name -> value).
+function fieldProperty(name, value) {
+  if (name === 'Category') return { select: { name: value } };
+  if (name === 'Tags') return { multi_select: value.map((t) => ({ name: t })) };
+  return { rich_text: [{ type: 'text', text: { content: String(value).slice(0, 1900) } }] };
+}
+
+export async function setStatus(pageId, status, { pr, preview, error, fields } = {}) {
   const properties = { Status: { status: { name: status } } };
+  for (const [name, value] of Object.entries(fields ?? {})) properties[name] = fieldProperty(name, value);
   if (pr !== undefined) properties.PR = { url: pr || null };
+  if (preview !== undefined) properties.Preview = { url: preview || null };
   if (error !== undefined) {
     properties.Error = { rich_text: error ? [{ type: 'text', text: { content: error.slice(0, 1900) } }] : [] };
   }
@@ -69,6 +91,13 @@ export async function setStatus(pageId, status, { pr, error } = {}) {
 const plain = (rich = []) => rich.map((t) => t.plain_text ?? '').join('').trim();
 
 /** Reads the properties this pipeline uses into plain values (missing ones are undefined). */
+// First http(s) link in the page body (bare or inside a Markdown link). The Web Clipper puts the
+// article link at the top of the page and fills no columns, so this stands in for an empty URL column.
+export function firstLink(body) {
+  const m = body.match(/https?:\/\/[^\s<>()\[\]"']+/);
+  return m ? m[0].replace(/[.,;:!?]+$/, '') : undefined;
+}
+
 export function readProps(page) {
   const p = page.properties ?? {};
   const get = (name) => p[name];
@@ -110,14 +139,33 @@ export function slugify(title) {
 const NOTION_TAGS = /<(callout|details|summary|columns|column|table|span|mention-[a-z-]+|audio|video|file|pdf|page|database|table_of_contents|synced_block|synced_block_reference|custom-block|unknown)\b/g;
 
 /** Cleans Notion Markdown v1 and returns { body, warnings }. */
+// Notion's Markdown export can put one block per line with no blank line between them, which
+// Markdown reads as one paragraph. Put a blank line between blocks; keep lists, tables, indented
+// continuations and code fences together. Each quote line becomes its own quote, as Notion shows it.
+const KEEP_TOGETHER = /^(\s*([-*+]|\d+[.)])\s|\s*\||\s{2,}|\t)/;
+export function separateBlocks(md) {
+  const out = [];
+  let fence = false;
+  for (const line of md.split('\n')) {
+    const prev = out[out.length - 1];
+    if (!fence && prev !== undefined && prev.trim() && line.trim()) {
+      const sameList = KEEP_TOGETHER.test(prev) && KEEP_TOGETHER.test(line);
+      const continuation = KEEP_TOGETHER.test(prev) && /^\s/.test(line);
+      if (!sameList && !continuation && !line.startsWith('```')) out.push('');
+    }
+    if (line.trimStart().startsWith('```')) fence = !fence;
+    out.push(line);
+  }
+  return out.join('\n');
+}
+
 export function cleanMarkdown(md, { truncated = false } = {}) {
   const warnings = [];
   let body = md
     .replace(/\r\n/g, '\n')
-    .replace(/^[ \t]*<empty-block\s*\/>[ \t]*$/gm, '') // Notion's explicit blank lines
-    .replace(/\s*\{color="[^"]*"\}/g, '') // block colour attributes
-    .replace(/\n{3,}/g, '\n\n')
-    .trim();
+    .replace(/^[ \t]*<(empty-block|p)\s*\/>[ \t]*$/gm, '') // Notion's explicit blank lines
+    .replace(/\s*\{color="[^"]*"\}/g, ''); // block colour attributes
+  body = separateBlocks(body).replace(/\n{3,}/g, '\n\n').trim();
 
   const tags = new Set([...body.matchAll(NOTION_TAGS)].map((m) => m[1]));
   if (tags.size) warnings.push(`Notion-only blocks to convert by hand: ${[...tags].map((t) => `\`<${t}>\``).join(', ')}`);

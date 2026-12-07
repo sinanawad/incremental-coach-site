@@ -1,15 +1,18 @@
 #!/usr/bin/env node
-// Opens one draft PR per Notion page with Status = Done (Posts and Excerpts databases).
+// Opens one PR per Notion page with Status = Done (Posts and Excerpts databases), runs the automatic
+// edit pass (ai-edit.mjs) and marks the PR ready; a PR the edit could not complete stays a draft.
 // Runs in GitHub Actions (.github/workflows/notion-to-pr.yml) from a checkout of main.
 //
-// Env: NOTION_TOKEN; GH_TOKEN (publisher App installation token); GITHUB_REPOSITORY (owner/name).
+// Env: NOTION_TOKEN; GH_TOKEN (publisher App installation token); GITHUB_REPOSITORY (owner/name);
+//      ANTHROPIC_API_KEY (edit pass; without it PRs stay drafts for the daily editor).
 //      DRY_RUN=1 prints what would happen and changes nothing.
 // New posts only: a page whose file already exists on main goes to "Needs fix".
 import { execFileSync } from 'node:child_process';
-import { mkdirSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { dirname } from 'node:path';
-import { COLLECTIONS, donePages, pageMarkdown, setStatus, readProps, cleanMarkdown, buildFile } from './notion.mjs';
+import { COLLECTIONS, firstLink, donePages, pageMarkdown, setStatus, previewUrl, readProps, cleanMarkdown, buildFile } from './notion.mjs';
 import { excerptProblems } from '../../src/lib/excerpt-rules.mjs';
+import { fetchArticle, requestEdit, applyEdit } from './ai-edit.mjs';
 
 const REPO = process.env.GITHUB_REPOSITORY || 'sinanawad/incremental-coach-site';
 const DRY = process.env.DRY_RUN === '1';
@@ -45,17 +48,53 @@ const EXCERPT_CHECKLIST = [
   '- [ ] If the article is paywalled or its site forbids quoting: `source.access` is `paywalled`, or I dropped the quotes.',
 ];
 
-function prBody(pageId, kind, props, warnings, missing) {
+function prBody(pageId, kind, props, warnings, missing, editError) {
   const what = kind === 'posts' ? 'post' : 'excerpt';
-  const lines = [
-    `<!-- notion-page: ${pageId} -->`,
-    `New ${what} from Notion: **${props.title}**.`,
-    '',
-    'Draft until the editor proofreads it and fills in what is missing (see AGENTS.md).',
-  ];
+  const lines = [`<!-- notion-page: ${pageId} -->`, `New ${what} from Notion: **${props.title}**.`];
+  if (editError) {
+    lines.push('', `The automatic edit did not run (${editError}), so this stays a draft for the daily editor (bots/EDITOR.md).`);
+  }
   if (missing.length) lines.push('', `Missing: ${missing.join(', ')}.`);
   if (warnings.length) lines.push('', 'Needs attention:', ...warnings.map((w) => `- ${w}`));
   if (kind === 'excerpts') lines.push('', ...EXCERPT_CHECKLIST);
+  return lines.join('\n');
+}
+
+// Tags already used on the site, so the edit pass reuses them.
+function existingTags() {
+  const tags = new Set();
+  for (const dir of ['src/content/posts', 'src/content/excerpts']) {
+    if (!existsSync(dir)) continue;
+    for (const f of readdirSync(dir).filter((n) => n.endsWith('.md'))) {
+      const line = readFileSync(`${dir}/${f}`, 'utf8').match(/^tags:\s*\[(.*)\]/m)?.[1] ?? '';
+      line.split(',').map((t) => t.trim()).filter(Boolean).forEach((t) => tags.add(t));
+    }
+  }
+  return [...tags].sort();
+}
+
+// Automatic edit pass (scripts/bots/ai-edit.mjs). Returns null when it is off or fails; the PR then
+// stays a draft and the daily Claude editor (bots/EDITOR.md) picks it up.
+async function autoEdit(kind, props, body) {
+  if (!process.env.ANTHROPIC_API_KEY) return { error: 'ANTHROPIC_API_KEY is not set' };
+  try {
+    const article = kind === 'excerpts' ? await fetchArticle(props.url) : null;
+    const edit = await requestEdit({ kind, props, body, existingTags: existingTags(), article });
+    return applyEdit(kind, props, body, edit);
+  } catch (err) {
+    console.error(`edit pass failed: ${err.message}`);
+    return { error: err.message };
+  }
+}
+
+function editComment(file, result, warnings) {
+  const lines = [`**Title:** ${result.props.title}`];
+  if (result.changes.length) lines.push('', 'Filled in or fixed automatically:', ...result.changes.map((c) => `- ${c}`));
+  else lines.push('', 'Nothing needed filling in.');
+  const notes = [...result.notes, ...warnings];
+  if (notes.length) lines.push('', 'For you to check:', ...notes.map((n) => `- ${n}`));
+  if (file.missing.length) lines.push('', `Still missing: ${file.missing.join(', ')}. Left as draft.`);
+  lines.push('', 'Edited by Claude.');
   return lines.join('\n');
 }
 
@@ -63,51 +102,76 @@ async function handle(kind, page) {
   const cfg = COLLECTIONS[kind];
   const props = readProps(page);
   if (props.pr) return console.log(`skip ${page.id}: already has a PR (${props.pr})`);
-  if (!props.title) throw new Error('The page has no title.');
-  if (kind === 'excerpts' && !props.url) throw new Error('URL is empty: add the article link.');
+  if (!props.title) throw new Error('The page has no title: add one in Notion, then set Status to Done again.');
 
   const md = await pageMarkdown(page.id);
   const { body, warnings } = cleanMarkdown(md.markdown ?? '', { truncated: md.truncated });
+  if (kind === 'excerpts' && !props.url) props.url = firstLink(body);
+  if (kind === 'excerpts' && !props.url) {
+    throw new Error('No article link: paste it at the top of the page (or in the URL column), then set Status to Done again.');
+  }
   if (kind === 'excerpts') {
     // Before anything is committed: the repo is public, so an untrimmed clip must never reach a branch.
     const problems = excerptProblems(body, { url: props.url, access: props.sourceAccess });
-    if (problems.length) throw new Error(`Excerpt not committed: ${problems.join('; ')}.`);
+    if (problems.length) {
+      throw new Error(`Not published: ${problems.join('; ')}. Trim the quotes in Notion, then set Status to Done again.`);
+    }
   }
-  const file = buildFile(kind, props, body, { today });
-  if (!file.slug) throw new Error('The title gives an empty file name; use letters or digits.');
-  const branch = `${cfg.branchPrefix}${file.slug}`;
+  const raw = buildFile(kind, props, body, { today });
+  if (!raw.slug) throw new Error('The title gives an empty file name: use letters or digits, then set Status to Done again.');
+  const branch = `${cfg.branchPrefix}${raw.slug}`;
+  const preview = previewUrl(kind, branch, raw.slug);
 
-  if (gitOk('cat-file', '-e', `origin/main:${file.path}`)) {
-    throw new Error(`${file.path} already exists on the site. Change the title, or edit the existing post in GitHub.`);
+  if (gitOk('cat-file', '-e', `origin/main:${raw.path}`)) {
+    throw new Error(`"${props.title}" is already on the site. Change the title, then set Status to Done again.`);
   }
   if (git('ls-remote', '--heads', 'origin', branch)) {
     // Branch exists from an earlier run: reconnect Notion to its open PR instead of pushing again.
     const [open] = await github(`/pulls?state=open&head=${REPO.split('/')[0]}:${encodeURIComponent(branch)}`);
-    if (!open) throw new Error(`Branch ${branch} exists but has no open PR. Delete the branch or rename the page.`);
-    if (!DRY) await setStatus(page.id, 'In review', { pr: open.html_url, error: '' });
+    if (!open) throw new Error(`An earlier version of "${props.title}" was closed without merging. Change the title, then set Status to Done again.`);
+    if (!DRY) await setStatus(page.id, 'In review', { pr: open.html_url, preview, error: '' });
     return console.log(`relinked ${page.id} -> ${open.html_url}`);
   }
 
   if (DRY) {
-    console.log(`[dry run] ${branch}: ${file.path}\n  missing: ${file.missing.join(', ') || 'none'}\n  warnings: ${warnings.join(' | ') || 'none'}`);
-    console.log(file.content.split('\n').slice(0, 20).join('\n'));
+    console.log(`[dry run] ${branch}: ${raw.path}\n  missing: ${raw.missing.join(', ') || 'none'}\n  warnings: ${warnings.join(' | ') || 'none'}`);
+    console.log(raw.content.split('\n').slice(0, 20).join('\n'));
     return;
   }
 
+  // Commit 1: the page as written. Commit 2: the edit pass, so the PR shows exactly what it changed.
   git('switch', '--quiet', '-C', branch, 'origin/main');
-  mkdirSync(dirname(file.path), { recursive: true });
-  writeFileSync(file.path, file.content);
-  git('add', file.path);
-  git('commit', '--quiet', '-m', `Publish: ${file.slug}`);
+  mkdirSync(dirname(raw.path), { recursive: true });
+  writeFileSync(raw.path, raw.content);
+  git('add', raw.path);
+  git('commit', '--quiet', '-m', `Publish: ${raw.slug}`);
+
+  const result = await autoEdit(kind, props, body);
+  let file = raw;
+  if (!result.error) {
+    file = buildFile(kind, result.props, result.body, { today });
+    writeFileSync(raw.path, file.content);
+    if (gitOk('diff', '--quiet') === false) git('commit', '--quiet', '-am', `Edit: ${raw.slug}`);
+  }
   git('push', '--quiet', 'origin', `HEAD:refs/heads/${branch}`);
   git('switch', '--quiet', '--detach', 'origin/main');
 
+  const ready = !result.error && file.missing.length === 0;
   const pr = await github('/pulls', {
     method: 'POST',
-    body: { title: `Publish: ${file.slug}`, head: branch, base: 'main', draft: true, body: prBody(page.id, kind, props, warnings, file.missing) },
+    body: {
+      title: `Publish: ${raw.slug}`, head: branch, base: 'main', draft: !ready,
+      body: prBody(page.id, kind, props, result.error ? warnings : [], file.missing, result.error),
+    },
   });
-  await setStatus(page.id, 'In review', { pr: pr.html_url, error: '' });
-  console.log(`opened ${pr.html_url}`);
+  if (!result.error) {
+    await github(`/issues/${pr.number}/comments`, { method: 'POST', body: { body: editComment(file, result, warnings) } });
+  }
+  const status = { pr: pr.html_url, preview, error: '' };
+  // Writing the filled-in fields back is a convenience: if Notion rejects one, still record the PR.
+  await setStatus(page.id, 'In review', { ...status, fields: result.error ? undefined : result.notion })
+    .catch((err) => { console.error(`Notion write-back failed: ${err.message}`); return setStatus(page.id, 'In review', status); });
+  console.log(`opened ${pr.html_url}${ready ? '' : ' (draft)'}`);
 }
 
 let failures = 0;

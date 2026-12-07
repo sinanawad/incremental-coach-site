@@ -33,6 +33,9 @@ jobs:
         with:
           node-version-file: .node-version
 
+      # Before any secret is in the environment; install scripts are skipped (only the Anthropic SDK is used).
+      - run: npm ci --ignore-scripts
+
       - name: Get publisher App token (this repo only, 1 hour)
         id: app
         env:
@@ -51,5 +54,6 @@ jobs:
         env:
           NOTION_TOKEN: ${{ secrets.NOTION_TOKEN }}
           GH_TOKEN: ${{ steps.app.outputs.token }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           DRY_RUN: ${{ inputs.dry_run && '1' || '0' }}
         run: node scripts/bots/notion-to-pr.mjs

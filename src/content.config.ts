@@ -5,16 +5,24 @@ import { defineCollection } from 'astro:content';
 import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
 
-const category = z.enum(['soft-skills', 'coaching', 'technical']);
+// Preview builds (Workers Builds, any branch but main) render incomplete entries with visible
+// placeholders instead of failing, so a new post always gets a preview. Production and the
+// GitHub `build` check (WORKERS_CI_BRANCH unset) stay strict, so nothing incomplete can merge.
+const branch = process.env.WORKERS_CI_BRANCH;
+const PREVIEW = Boolean(branch) && branch !== 'main';
+const MISSING = '(missing)';
+const lenient = <T extends z.ZodType>(schema: T, fallback: z.infer<T>) => (PREVIEW ? schema.catch(fallback) : schema);
+
+const category = lenient(z.enum(['soft-skills', 'coaching', 'technical']), 'technical');
 // Tags: 1 to 5, lowercase words joined by hyphens (e.g. `remote-teams`), so "Career" and "career" can't both exist.
 const tag = z.string().regex(/^[a-z0-9]+(-[a-z0-9]+)*$/, 'tags must be lowercase words joined by hyphens, e.g. remote-teams');
-const tags = z.array(tag).min(1, 'add at least 1 tag').max(5, 'use at most 5 tags');
+const tags = lenient(z.array(tag).min(1, 'add at least 1 tag').max(5, 'use at most 5 tags'), ['missing']);
 
 const posts = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/posts' }),
   schema: z.object({
     title: z.string().min(1),
-    description: z.string().min(1).max(200),
+    description: lenient(z.string().min(1).max(200), MISSING),
     date: z.coerce.date(),
     updated: z.coerce.date().optional(),
     category,
@@ -36,9 +44,9 @@ const excerpts = defineCollection({
     // Quotation rules (EU, Bulgaria, US) require naming the author: use "unknown" only when the page shows none.
     source: z
       .object({
-        title: z.string().min(1),
-        author: z.string().min(1, 'add the author, or "unknown" if the article names none'),
-        site: z.string().min(1),
+        title: lenient(z.string().min(1), MISSING),
+        author: lenient(z.string().min(1, 'add the author, or "unknown" if the article names none'), MISSING),
+        site: lenient(z.string().min(1), MISSING),
         url: z.url(),
         // free (default) | paywalled (one quote, at most 50 words) | cc (Creative Commons: quote limits relaxed, license required)
         access: z.enum(['free', 'paywalled', 'cc']).default('free'),
@@ -71,7 +79,7 @@ const pages = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/pages' }),
   schema: z.object({
     title: z.string().min(1),
-    description: z.string().min(1).max(200),
+    description: lenient(z.string().min(1).max(200), MISSING),
   }),
 });
 

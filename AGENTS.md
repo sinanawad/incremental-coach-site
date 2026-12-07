@@ -56,7 +56,7 @@ Do not shorten, reword or choose quotes yourself; report which limit failed.
 ## Publishing
 
 - **Default: one PR per post.** Branch `post/<slug>` (excerpts: `excerpt/<slug>`), commit message `Publish: <slug>`, a short description of what the post is and what you changed. Sinan reviews and merges; merging deploys. No preview links and no links to agent sessions in the PR or commits. Give the preview link to Sinan directly instead.
-- **From Notion:** the Notion-to-PR Action opens the PR as a draft. A daily Claude scheduled task commits its edits to that branch, comments what it changed (step 9) and marks the PR ready. See `bots/SETUP.md` and `bots/EDITOR.md`.
+- **From Notion:** the Notion-to-PR Action opens the PR, and its edit pass (`scripts/bots/ai-edit.mjs`, which reads this file) fills the empty fields, comments what it changed (step 9) and marks the PR ready. PRs it cannot complete stay drafts for the daily Claude editor. See `bots/SETUP.md` and `bots/EDITOR.md`.
 - `main` is protected: only Sinan can merge, and a bot PR may only change files in `src/content/posts/` or `src/content/excerpts/`.
 
 ## Don't
