@@ -1,0 +1,25 @@
+Content license
+
+Copyright (c) Sinan Awad
+
+The written content of incremental.coach is licensed under the Creative Commons
+Attribution-ShareAlike 4.0 International License (CC BY-SA 4.0):
+https://creativecommons.org/licenses/by-sa/4.0/
+Full legal code: https://creativecommons.org/licenses/by-sa/4.0/legalcode
+
+Covered:
+- Posts in src/content/posts/
+- Sinan's own commentary in excerpts in src/content/excerpts/
+- Portfolio entries in src/content/portfolio/ and other site copy
+
+Not covered (neither by this license nor by the MIT license in LICENSE):
+- Text quoted in excerpts. It belongs to its original authors and is used
+  with attribution and a link to the source.
+- Company names and logos in src/assets/logos/. They are trademarks of their
+  owners.
+- The photo of Sinan (public/sinan.webp). All rights reserved.
+- Fonts in public/fonts/, which keep their own license (see
+  public/fonts/LICENSE.txt).
+
+Attribution: credit "Sinan Awad, incremental.coach", link to the original
+page, state the license, and say if you made changes.
