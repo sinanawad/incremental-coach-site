@@ -1,0 +1,55 @@
+# Every 2 hours: one draft PR per Notion page marked Done (Posts and Excerpts databases).
+# Also runs on demand from the Actions tab ("Run workflow"), with an optional dry run.
+name: Notion to PR
+
+on:
+  schedule:
+    - cron: '17 */2 * * *' # minute 17 of every second hour (UTC)
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: 'Dry run: show what would happen, change nothing'
+        type: boolean
+        default: false
+
+permissions:
+  contents: read # the default token is not used for writes; the publisher App token is
+
+concurrency:
+  group: notion-to-pr
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - uses: actions/setup-node@v6
+        with:
+          node-version-file: .node-version
+
+      - name: Get publisher App token (this repo only, 1 hour)
+        id: app
+        env:
+          APP_ID: ${{ vars.PUBLISHER_APP_ID }}
+          APP_PRIVATE_KEY: ${{ secrets.PUBLISHER_APP_PRIVATE_KEY }}
+        run: |
+          out=$(node scripts/bots/app-token.mjs --json)
+          token=$(jq -r .token <<<"$out")
+          echo "::add-mask::$token"
+          echo "token=$token" >> "$GITHUB_OUTPUT"
+          git config user.name "$(jq -r .botName <<<"$out")"
+          git config user.email "$(jq -r .botEmail <<<"$out")"
+          git remote set-url origin "https://x-access-token:${token}@github.com/${GITHUB_REPOSITORY}.git"
+
+      - name: Open PRs for pages marked Done
+        env:
+          NOTION_TOKEN: ${{ secrets.NOTION_TOKEN }}
+          GH_TOKEN: ${{ steps.app.outputs.token }}
+          DRY_RUN: ${{ inputs.dry_run && '1' || '0' }}
+        run: node scripts/bots/notion-to-pr.mjs

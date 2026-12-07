@@ -33,12 +33,18 @@ const excerpts = defineCollection({
     date: z.coerce.date(),
     category,
     tags,
-    source: z.object({
-      title: z.string().min(1),
-      author: z.string().optional(),
-      site: z.string().min(1),
-      url: z.url(),
-    }),
+    // Quotation rules (EU, Bulgaria, US) require naming the author: use "unknown" only when the page shows none.
+    source: z
+      .object({
+        title: z.string().min(1),
+        author: z.string().min(1, 'add the author, or "unknown" if the article names none'),
+        site: z.string().min(1),
+        url: z.url(),
+        // free (default) | paywalled (one quote, at most 50 words) | cc (Creative Commons: quote limits relaxed, license required)
+        access: z.enum(['free', 'paywalled', 'cc']).default('free'),
+        license: z.string().min(1).optional(), // e.g. "CC BY 4.0"; required when access is cc
+      })
+      .refine((s) => s.access !== 'cc' || s.license, { message: 'access is cc, so add source.license (e.g. "CC BY 4.0")', path: ['license'] }),
     verdict: z.string().max(140).optional(),
     draft: z.boolean().default(false),
   }),
