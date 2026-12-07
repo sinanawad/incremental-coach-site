@@ -55,9 +55,23 @@ export async function pageMarkdown(pageId) {
 }
 
 /** Sets Status (and optionally PR / Error) on a Notion page. */
-export async function setStatus(pageId, status, { pr, error } = {}) {
+// Workers Builds preview of a branch: https://<branch alias>-<worker>.<subdomain>.workers.dev
+// Alias = branch with "/" as "-". Cloudflare limits alias + "-" + worker name to 63 characters
+// (developers.cloudflare.com/workers/configuration/previews/); longer branches get no link.
+const WORKER = 'incremental-coach';
+const WORKERS_SUBDOMAIN = 'sinan-640';
+
+export function previewUrl(kind, branch, slug) {
+  const alias = branch.toLowerCase().replace(/[^a-z0-9-]/g, '-');
+  if (`${alias}-${WORKER}`.length > 63) return null;
+  const section = kind === 'posts' ? 'writing' : 'excerpts';
+  return `https://${alias}-${WORKER}.${WORKERS_SUBDOMAIN}.workers.dev/${section}/${slug}/`;
+}
+
+export async function setStatus(pageId, status, { pr, preview, error } = {}) {
   const properties = { Status: { status: { name: status } } };
   if (pr !== undefined) properties.PR = { url: pr || null };
+  if (preview !== undefined) properties.Preview = { url: preview || null };
   if (error !== undefined) {
     properties.Error = { rich_text: error ? [{ type: 'text', text: { content: error.slice(0, 1900) } }] : [] };
   }

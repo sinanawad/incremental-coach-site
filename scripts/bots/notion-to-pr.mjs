@@ -8,7 +8,7 @@
 import { execFileSync } from 'node:child_process';
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { dirname } from 'node:path';
-import { COLLECTIONS, donePages, pageMarkdown, setStatus, readProps, cleanMarkdown, buildFile } from './notion.mjs';
+import { COLLECTIONS, donePages, pageMarkdown, setStatus, previewUrl, readProps, cleanMarkdown, buildFile } from './notion.mjs';
 import { excerptProblems } from '../../src/lib/excerpt-rules.mjs';
 
 const REPO = process.env.GITHUB_REPOSITORY || 'sinanawad/incremental-coach-site';
@@ -76,6 +76,7 @@ async function handle(kind, page) {
   const file = buildFile(kind, props, body, { today });
   if (!file.slug) throw new Error('The title gives an empty file name; use letters or digits.');
   const branch = `${cfg.branchPrefix}${file.slug}`;
+  const preview = previewUrl(kind, branch, file.slug);
 
   if (gitOk('cat-file', '-e', `origin/main:${file.path}`)) {
     throw new Error(`${file.path} already exists on the site. Change the title, or edit the existing post in GitHub.`);
@@ -84,7 +85,7 @@ async function handle(kind, page) {
     // Branch exists from an earlier run: reconnect Notion to its open PR instead of pushing again.
     const [open] = await github(`/pulls?state=open&head=${REPO.split('/')[0]}:${encodeURIComponent(branch)}`);
     if (!open) throw new Error(`Branch ${branch} exists but has no open PR. Delete the branch or rename the page.`);
-    if (!DRY) await setStatus(page.id, 'In review', { pr: open.html_url, error: '' });
+    if (!DRY) await setStatus(page.id, 'In review', { pr: open.html_url, preview, error: '' });
     return console.log(`relinked ${page.id} -> ${open.html_url}`);
   }
 
@@ -106,7 +107,7 @@ async function handle(kind, page) {
     method: 'POST',
     body: { title: `Publish: ${file.slug}`, head: branch, base: 'main', draft: true, body: prBody(page.id, kind, props, warnings, file.missing) },
   });
-  await setStatus(page.id, 'In review', { pr: pr.html_url, error: '' });
+  await setStatus(page.id, 'In review', { pr: pr.html_url, preview, error: '' });
   console.log(`opened ${pr.html_url}`);
 }
 

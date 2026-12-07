@@ -1,7 +1,7 @@
 // Run with: node --test scripts/bots/
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { slugify, cleanMarkdown, buildFile, readProps } from './notion.mjs';
+import { slugify, cleanMarkdown, buildFile, readProps, previewUrl } from './notion.mjs';
 
 test('slugify', () => {
   assert.equal(slugify('Working well with a new manager'), 'working-well-with-a-new-manager');
@@ -51,4 +51,12 @@ test('buildFile for an excerpt', () => {
   assert.equal(f.path, 'src/content/excerpts/small-steps.md');
   assert.match(f.content, /source:\n  title: ""\n  site: ""\n  url: "https:\/\/example.com\/a"\n/);
   assert.deepEqual(f.missing, ['source.title', 'source.author', 'source.site']);
+});
+
+test('previewUrl follows the Workers Builds branch alias', () => {
+  assert.equal(previewUrl('posts', 'post/notion-test', 'notion-test'),
+    'https://post-notion-test-incremental-coach.sinan-640.workers.dev/writing/notion-test/');
+  assert.equal(previewUrl('excerpts', 'excerpt/a-b', 'a-b'),
+    'https://excerpt-a-b-incremental-coach.sinan-640.workers.dev/excerpts/a-b/');
+  assert.equal(previewUrl('posts', `post/${'x'.repeat(50)}`, 'x'), null);
 });

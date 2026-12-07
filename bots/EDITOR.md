@@ -49,7 +49,7 @@ GitHub's GraphQL API is not available in cloud sessions: use `gh api` REST calls
    7. Mark it ready: `gh api -X POST repos/sinanawad/incremental-coach-site/pulls/<number>/ccr/ready_for_review`
       (the cloud session's route for this GraphQL-only action; elsewhere use `gh pr ready <number>`).
 4. `git switch --detach origin/main`. Final message: which PRs are ready for review (with links and their preview
-   URLs from the Cloudflare comment), and any left as draft and why.
+   URLs from the Notion row's Preview column), and any left as draft and why.
 
 ## Pitfalls
 

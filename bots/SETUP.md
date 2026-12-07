@@ -7,7 +7,7 @@ How a Notion page becomes a post:
 2. Sinan sets Status to **Done**.
 3. Every 2 hours, [`notion-to-pr.yml`](../.github/workflows/notion-to-pr.yml) opens one **draft PR** per Done page
    on branch `post/<slug>` or `excerpt/<slug>`, and sets the Notion page to **In review** (or **Needs fix** with an error).
-   Cloudflare builds a preview for the branch.
+   Cloudflare builds a preview for the branch; its link goes in the Notion **Preview** column (live about 2 minutes after the PR opens).
 4. Once a day, a Claude scheduled task in Sinan's Claude project edits each draft PR following `AGENTS.md`
    (procedure: [`EDITOR.md`](EDITOR.md)), comments what it changed, and marks the PR ready for review.
 5. Sinan reviews and merges. [`mark-published.yml`](../.github/workflows/mark-published.yml) sets the Notion page to **Published**.
