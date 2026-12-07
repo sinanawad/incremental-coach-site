@@ -84,6 +84,8 @@ export function readProps(page) {
     sourceTitle: text('Source title'),
     sourceSite: text('Source site'),
     sourceAuthor: text('Source author'),
+    sourceAccess: get('Source access')?.select?.name, // optional Notion select: free | paywalled | cc
+    sourceLicense: text('Source license'),
     verdict: text('Verdict'),
     pr: get('PR')?.url ?? undefined,
   };
@@ -150,7 +152,10 @@ export function buildFile(kind, props, body, { today }) {
     if (props.sourceAuthor) lines.push(`  author: ${q(props.sourceAuthor)}`);
     lines.push(`  site: ${q(props.sourceSite || '')}`);
     lines.push(`  url: ${q(props.url)}`);
+    if (props.sourceAccess) lines.push(`  access: ${props.sourceAccess}`);
+    if (props.sourceLicense) lines.push(`  license: ${q(props.sourceLicense)}`);
     if (!props.sourceTitle) missing.push('source.title');
+    if (!props.sourceAuthor) missing.push('source.author');
     if (!props.sourceSite) missing.push('source.site');
     if (props.verdict) lines.push(`verdict: ${q(props.verdict)}`);
   }

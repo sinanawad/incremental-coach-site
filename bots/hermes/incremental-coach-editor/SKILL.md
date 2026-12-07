@@ -50,9 +50,13 @@ Daily cron job, or when Sinan asks to "edit the new posts".
       `**TL;DR:** …` (2 to 4 sentences, the article's own points); `description` (at most 200 characters);
       exactly one `category`; 1 to 5 `tags`, reusing existing ones (`grep -h "^tags:" src/content/*/*.md`).
       If you change the title, keep the file name and branch as they are (Sinan can rename).
-      For excerpts: fill `source.title` and `source.site` from the article at `source.url` (and `source.author`
-      if shown); keep quotes as `>` blockquotes and Sinan's commentary as normal text; add `category` and `tags`;
+      For excerpts: fill `source.title`, `source.site` and `source.author` from the article at `source.url`
+      (`"unknown"` only if the page names no author); set `source.access: paywalled` if the article is behind a
+      paywall, or `source.access: cc` plus `source.license` (e.g. `"CC BY 4.0"`) if it carries a Creative Commons
+      license; keep quotes as `>` blockquotes and Sinan's commentary as normal text; add `category` and `tags`;
       add `verdict` (at most 140 characters) only if Sinan's commentary states one.
+      Never shorten, reword or add quotes: if the quote limits fail the build (see AGENTS.md "Excerpts"), leave the
+      PR as draft and comment which limit failed; Sinan chooses what to quote.
       Leave `aiEdited` out and add no footnote: this pass does not fact-check (AGENTS.md step 8).
       Convert Notion-only tags listed under "Needs attention" in the PR description to plain Markdown.
    3. `npm run build` must pass. If it fails on something you cannot fix without rewriting, leave the PR as
