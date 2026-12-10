@@ -1,29 +1,32 @@
 ---
 title: "Better testing for better software · Jon Seager"
 date: 2026-12-10
+category: technical
+tags: [testing, software-reliability]
 source:
-  title: ""
-  site: ""
+  title: "Better testing for better software"
+  author: "Jon Seager"
+  site: "Jon Seager"
   url: "https://jnsgr.uk/2026/12/better-testing-for-better-software/"
 verdict: "Read it"
 draft: false
 ---
 
-Since I started programming, testing and testability have not been my favorite task. Any programmer and eventually software engineer, loved building things (in my case I liked more debugging them than building them), and spends less time than they should on testing and testability. During the years, difference methodologies of testing have arised. What was most appealing to me at the time was runtime tracing and reliability models of deterministic software. With the advent of large systems, specifically micro-service asynchronous designs - different paradigms were born. 
+Since I started programming, testing and testability have not been my favorite task. Any programmer and eventually software engineer, loves building things (in my case I liked more debugging them than building them), and spends less time than they should on testing and testability. During the years, different methodologies of testing have arisen. What was most appealing to me at the time was runtime tracing and reliability models of deterministic software. With the advent of large systems, specifically micro-service asynchronous designs - different paradigms were born. 
 
-I still feel that our profession as software engineers is more about thinking, designing and planning than the actual writing of code. With the advent of agentic revolution, this has been emphasized. This means we need to look at testing and reliability and find different approaches vs. `I have 2000 tests in my CI so I'm good` approach.
+I still feel that our profession as software engineers is more about thinking, designing and planning than the actual writing of code. With the advent of the agentic revolution, this has been emphasized. This means we need to look at testing and reliability and find different approaches vs. `I have 2000 tests in my CI so I'm good` approach.
 
-In this blog, Jon presents a high-level overview of different methods for testing software reliability. <br><br>Jon presents axis of reward vs. complexity from a talk he attended. The presented axes feel like  gut-feeling and a bit misleading in my opinion, Jon admits they are subjective. Also, Jon only slightly approached reliability metrics and runtime modeling - things I have experienced from hardware testing can be applied to software (e.g. HALT or HAST). I think the closest is what Anthithesis brings.
+In this blog, Jon presents a high-level overview of different methods for testing software reliability. <br><br>Jon presents axes of reward vs. complexity from a talk he attended. The presented axes feel like gut feeling and a bit misleading in my opinion, Jon admits they are subjective. Also, Jon only slightly approached reliability metrics and runtime modeling - things I have experienced from hardware testing can be applied to software (e.g. HALT or HAST). I think the closest is what Antithesis brings.
 
 Return on investment: creating models takes time and resources - both human and hardware.
 
-I like the general topic of the blog, but we should not oversimplify. I personally think it is mixing a few things together - testing, verification (invluding formal), validation, and simulation.
+I like the general topic of the blog, but we should not oversimplify. I personally think it is mixing a few things together - testing, verification (including formal), validation, and simulation.
 
-My summary: biggest issue I see with modern software is the lack of proper design, preciseness and documentation from the get-go. Piling evolutionary code and then thinking of how to prove it is wrong. In my honest opinion, this is what is driving people to rewrite existing librarites, this lads them to a sense of safety modern frameworks will take care of software reliability.
+My summary: biggest issue I see with modern software is the lack of proper design, preciseness and documentation from the get-go. Piling evolutionary code and then thinking of how to prove it is wrong. In my honest opinion, this is what is driving people to rewrite existing libraries, this leads them to a sense of safety modern frameworks will take care of software reliability.
 
-Greart software is written by great engineers. While a language or framework can help them avoid making mistakes, computer languages were created as means for humans to communicate with other humans, not to make mediocre engineers great.
+Great software is written by great engineers. While a language or framework can help them avoid making mistakes, computer languages were created as means for humans to communicate with other humans, not to make mediocre engineers great.
 
-Below interesting excerpts from Jon’s blog.
+Below are interesting excerpts from Jon’s blog.
 
 > I recently attended [BugBash EU](https://gotocph.com/2026/pages/bug-bash-eu), where I heard a talk on this very topic. The speaker characterised the three pillars of testing for the modern era as “Properties, Simulations and Proofs”. This is an excellent framing, and I’d only modify it for my own purposes by adding “Model-based Tests” to the list - as an intermediate between simulations and proofs:
 
