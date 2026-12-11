@@ -19,7 +19,7 @@ const s = d.source;
     <h1>{d.title}</h1>
     <p>Passages from "{s.title}", with my notes. Saved <time datetime={d.date.toISOString()}>{formatDate(d.date)}</time>.</p>
     <div class="source">
-      <div><b>{s.title}</b><span>{[s.author, s.site].filter(Boolean).join(', ')}</span></div>
+      <div><b>{s.title}</b><span>{[...new Set([s.author, s.site].filter(Boolean))].join(', ')}</span></div>
       <a href={s.url} rel="noopener">Read the full article</a>
     </div>
   </header>
