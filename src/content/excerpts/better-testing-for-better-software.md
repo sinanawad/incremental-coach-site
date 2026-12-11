@@ -1,5 +1,5 @@
 ---
-title: "Better testing for better software · Jon Seager"
+title: "Better testing for better software"
 date: 2026-12-10
 category: technical
 tags: [testing, software-reliability]
@@ -9,6 +9,7 @@ source:
   site: "Jon Seager"
   url: "https://jnsgr.uk/2026/12/better-testing-for-better-software/"
 verdict: "Read it"
+tldr: "Testing was never my favourite task, and in the agentic era a big CI test count is not enough. Jon gives a good overview of testing methods, but his reward-versus-complexity axes feel subjective and the topic mixes testing, verification, validation and simulation. The real problem is missing design and documentation up front: great software comes from great engineers, not from frameworks."
 draft: false
 ---
 
