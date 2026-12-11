@@ -54,6 +54,8 @@ const excerpts = defineCollection({
       })
       .refine((s) => s.access !== 'cc' || s.license, { message: 'access is cc, so add source.license (e.g. "CC BY 4.0")', path: ['license'] }),
     verdict: z.string().max(140).optional(),
+    // AI-written summary of Sinan's own notes (not the quotes), shown under the title in the home stream.
+    tldr: z.string().min(1).max(400).optional(),
     draft: z.boolean().default(false),
   }),
 });

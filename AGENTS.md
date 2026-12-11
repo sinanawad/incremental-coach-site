@@ -53,6 +53,8 @@ Run `npm run build` before committing. It checks the frontmatter, the TL;DR, the
 
 Do not shorten, reword or choose quotes yourself; report which limit failed.
 
+Add `tldr:` to the frontmatter: 1 to 3 sentences (at most 400 characters) summarising Sinan's own notes, not the quotes. The home page shows it under the title.
+
 ## Publishing
 
 - **Default: one PR per post.** Branch `post/<slug>` (excerpts: `excerpt/<slug>`), commit message `Publish: <slug>`, a short description of what the post is and what you changed. Sinan reviews and merges; merging deploys. No preview links and no links to agent sessions in the PR or commits. Give the preview link to Sinan directly instead.

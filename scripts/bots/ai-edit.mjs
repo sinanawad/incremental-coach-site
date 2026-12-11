@@ -46,8 +46,10 @@ Return JSON only, following the schema. Use "" for a field you leave empty.
 - description: one or two plain sentences, at most 200 characters, for lists and link previews (posts only; "" for excerpts).
 - category: exactly one of soft-skills, coaching, technical.
 - tags: 1 to 5 lowercase words joined by hyphens. Reuse the existing tags given below; add a new one only when none fits.
-- tldr (posts only; "" for excerpts): 2 to 4 sentences summarising the article's own points, in Sinan's voice,
-  without the "TL;DR:" prefix. Add nothing the article does not say.
+- tldr: without the "TL;DR:" prefix; add nothing the text does not say.
+  For posts: 2 to 4 sentences summarising the article's own points, in Sinan's voice.
+  For excerpts: 1 to 3 sentences, at most 400 characters, summarising Sinan's OWN notes and observations
+  (his text outside the ">" quotes), in his voice. Never summarise or reuse the quoted article.
 - source_* (excerpts only; "" for posts): taken from the ARTICLE text and metadata below. source_author is the
   person named as author; "unknown" only if the article names none; "" if no article text is available.
   source_access: paywalled if the article is behind a paywall, cc if it carries a Creative Commons license
@@ -101,6 +103,7 @@ export async function requestEdit({ kind, props, body, existingTags, article }, 
       tags: props.tags,
       source: kind === 'excerpts' ? { url: props.url, title: props.sourceTitle ?? '', author: props.sourceAuthor ?? '', site: props.sourceSite ?? '' } : undefined,
       verdict: props.verdict ?? '',
+      tldr: props.tldr ?? '',
     },
     existing_tags: existingTags,
   };
@@ -206,6 +209,9 @@ export function applyEdit(kind, props, body, edit) {
     }
     const verdict = (edit.verdict ?? '').trim();
     if (verdict.length <= 140) fill('verdict', verdict, 'Verdict', 'Verdict');
+    // Written to the file only, not back to Notion (an optional "TL;DR" text column is read if present).
+    const tldr = (edit.tldr ?? '').trim();
+    if (tldr.length <= 400) fill('tldr', tldr, 'TL;DR');
   }
 
   let newBody = body;

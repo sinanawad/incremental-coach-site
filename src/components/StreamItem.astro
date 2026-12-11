@@ -1,21 +1,19 @@
 ---
-// One entry in the home stream: a post (title, description, tags) or an excerpt (title, quote, tags).
+// One entry in the home stream: a post (title, description, tags) or an excerpt (title, TL;DR of Sinan's notes, tags).
 import Category from './Category.astro';
-import { formatDate, firstQuote, type StreamEntry } from '../lib/content';
+import { formatDate, type StreamEntry } from '../lib/content';
 interface Props { entry: StreamEntry }
 const { entry } = Astro.props;
 const d = entry.item.data;
 const href = entry.kind === 'post' ? `/writing/${entry.item.id}/` : `/excerpts/${entry.item.id}/`;
-const quote = entry.kind === 'excerpt' ? firstQuote(entry.item.body) : undefined;
+const summary = entry.kind === 'post' ? entry.item.data.description : entry.item.data.tldr;
 ---
 <article class="si">
   <time class="date" datetime={d.date.toISOString()}>{formatDate(d.date)}</time>
   <div>
     {entry.kind === 'excerpt' && <span class="si-kind">Excerpt · from {entry.item.data.source.site}</span>}
     <h2 class="si-title"><a href={href}>{d.title}</a></h2>
-    {entry.kind === 'post'
-      ? <p class="si-desc">{entry.item.data.description}</p>
-      : quote && <blockquote class="si-q">{quote}</blockquote>}
+    {summary && <p class:list={['si-desc', { 'si-tldr': entry.kind === 'excerpt' }]}>{summary}</p>}
     <div class="si-tags">{d.tags.map((t) => <a href={`/tags/${t}/`}>#{t}</a>)}</div>
   </div>
   <Category category={d.category} />
@@ -26,7 +24,7 @@ const quote = entry.kind === 'excerpt' ? firstQuote(entry.item.body) : undefined
 .si-title{font-size:24px;letter-spacing:-.02em}
 .si-title a:hover{color:var(--amber)}
 .si-desc{font-family:var(--serif);color:var(--muted);font-size:17px;margin-top:6px;max-width:62ch}
-.si-q{font-family:var(--serif);font-style:italic;color:#DCE0EA;font-size:18px;margin-top:8px;padding-left:16px;border-left:2px solid var(--lav);max-width:60ch}
+.si-tldr{font-style:italic;color:#DCE0EA;font-size:18px;margin-top:8px;padding-left:16px;border-left:2px solid var(--lav);max-width:60ch}
 .si-kind{font-size:13px;font-weight:600;color:var(--lav);display:block;margin-bottom:4px}
 .si-tags{margin-top:10px;display:flex;flex-wrap:wrap;gap:12px;font-size:13.5px;color:var(--muted)}
 .si-tags a:hover{color:var(--amber)}
