@@ -10,7 +10,7 @@
 import { execFileSync } from 'node:child_process';
 import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { dirname } from 'node:path';
-import { COLLECTIONS, firstLink, donePages, pageMarkdown, setStatus, previewUrl, readProps, cleanMarkdown, buildFile } from './notion.mjs';
+import { COLLECTIONS, firstLink, donePages, pageMarkdown, setStatus, previewUrl, readProps, cleanMarkdown, buildFile, stripSiteSuffix } from './notion.mjs';
 import { excerptProblems } from '../../src/lib/excerpt-rules.mjs';
 import { fetchArticle, requestEdit, applyEdit } from './ai-edit.mjs';
 
@@ -75,10 +75,9 @@ function existingTags() {
 
 // Automatic edit pass (scripts/bots/ai-edit.mjs). Returns null when it is off or fails; the PR then
 // stays a draft and the daily Claude editor (bots/EDITOR.md) picks it up.
-async function autoEdit(kind, props, body) {
+async function autoEdit(kind, props, body, article) {
   if (!process.env.ANTHROPIC_API_KEY) return { error: 'ANTHROPIC_API_KEY is not set' };
   try {
-    const article = kind === 'excerpts' ? await fetchArticle(props.url) : null;
     const edit = await requestEdit({ kind, props, body, existingTags: existingTags(), article });
     return applyEdit(kind, props, body, edit);
   } catch (err) {
@@ -117,6 +116,14 @@ async function handle(kind, page) {
       throw new Error(`Not published: ${problems.join('; ')}. Trim the quotes in Notion, then set Status to Done again.`);
     }
   }
+  const article = kind === 'excerpts' ? await fetchArticle(props.url) : null;
+  if (article) {
+    const clean = stripSiteSuffix(props.title, [article.site, article.author, props.sourceSite, props.sourceAuthor]);
+    if (clean !== props.title) {
+      warnings.push(`Title: removed "${props.title.slice(clean.length).trim()}" (the site or author name copied from the page's tab title).`);
+      props.title = clean;
+    }
+  }
   const raw = buildFile(kind, props, body, { today });
   if (!raw.slug) throw new Error('The title gives an empty file name: use letters or digits, then set Status to Done again.');
   const branch = `${cfg.branchPrefix}${raw.slug}`;
@@ -146,7 +153,7 @@ async function handle(kind, page) {
   git('add', raw.path);
   git('commit', '--quiet', '-m', `Publish: ${raw.slug}`);
 
-  const result = await autoEdit(kind, props, body);
+  const result = await autoEdit(kind, props, body, article);
   let file = raw;
   if (!result.error) {
     file = buildFile(kind, result.props, result.body, { today });

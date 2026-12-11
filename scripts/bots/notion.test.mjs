@@ -1,7 +1,7 @@
 // Run with: node --test scripts/bots/
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { slugify, cleanMarkdown, buildFile, readProps, previewUrl, firstLink, separateBlocks } from './notion.mjs';
+import { slugify, cleanMarkdown, buildFile, readProps, previewUrl, firstLink, separateBlocks, stripSiteSuffix } from './notion.mjs';
 
 test('slugify', () => {
   assert.equal(slugify('Working well with a new manager'), 'working-well-with-a-new-manager');
@@ -80,4 +80,11 @@ test('readProps reads the PR link from a text column', () => {
     Tags: { type: 'multi_select', multi_select: [] },
   } };
   assert.equal(readProps(page).pr, 'https://github.com/o/r/pull/1');
+});
+
+test('stripSiteSuffix drops a trailing site or author name only', () => {
+  assert.equal(stripSiteSuffix('Better testing for better software · Jon Seager', ['Jon Seager']), 'Better testing for better software');
+  assert.equal(stripSiteSuffix('Rules you should know | Predictable Designs', [undefined, 'predictable designs']), 'Rules you should know');
+  assert.equal(stripSiteSuffix('Rust - a review', ['Jon Seager']), 'Rust - a review');
+  assert.equal(stripSiteSuffix('Plain title', ['Jon Seager']), 'Plain title');
 });

@@ -127,6 +127,17 @@ export function readProps(page) {
 
 // ---------- conversion ----------
 
+/**
+ * Web clips take the page's tab title, which often ends with the site or author name
+ * ("Better testing for better software · Jon Seager"). Drops that ending when it matches one of `names`.
+ */
+export function stripSiteSuffix(title, names) {
+  const known = names.filter(Boolean).map((n) => n.trim().toLowerCase());
+  const m = title.match(/^(.+?)\s+[·|–—-]\s+([^·|–—]+)$/);
+  if (!m || !known.includes(m[2].trim().toLowerCase())) return title;
+  return m[1].trim();
+}
+
 export function slugify(title) {
   return title
     .normalize('NFKD')
