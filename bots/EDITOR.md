@@ -36,7 +36,8 @@ GitHub's GraphQL API is not available in cloud sessions: use `gh api` REST calls
       (`"unknown"` only if the page names no author); set `source.access: paywalled` if the article is behind a
       paywall, or `source.access: cc` plus `source.license` (e.g. `"CC BY 4.0"`) if it carries a Creative Commons
       license; keep quotes as `>` blockquotes and Sinan's commentary as normal text; add `category` and `tags`;
-      add `verdict` (at most 140 characters) only if Sinan's commentary states one.
+      add `verdict` (at most 140 characters) only if Sinan's commentary states one; add `tldr` (1 to 3
+      sentences, at most 400 characters) summarising Sinan's own notes, never the quotes.
       Never shorten, reword or add quotes: if the quote limits fail the build (AGENTS.md "Excerpts"), leave the
       PR as draft and comment which limit failed; Sinan chooses what to quote.
       Leave `aiEdited` out and add no footnote: this pass does not fact-check (AGENTS.md step 8).

@@ -8,6 +8,7 @@ source:
   author: "John Teel"
   site: "Predictable Designs"
   url: "https://predictabledesigns.com/hardware-design-rules-never-break/"
+tldr: "An article that took me back to designing motion and data acquisition controllers. Some rules were new to me and I weigh a few differently, but I saved the ones I liked, above all a secure, recoverable firmware update path."
 draft: false
 ---
 

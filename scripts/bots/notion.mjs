@@ -117,6 +117,7 @@ export function readProps(page) {
     sourceTitle: text('Source title'),
     sourceSite: text('Source site'),
     sourceAuthor: text('Source author'),
+    tldr: text('TL;DR'),
     sourceAccess: get('Source access')?.select?.name, // optional Notion select: free | paywalled | cc
     sourceLicense: text('Source license'),
     verdict: text('Verdict'),
@@ -210,6 +211,7 @@ export function buildFile(kind, props, body, { today }) {
     if (!props.sourceAuthor) missing.push('source.author');
     if (!props.sourceSite) missing.push('source.site');
     if (props.verdict) lines.push(`verdict: ${q(props.verdict)}`);
+    if (props.tldr) lines.push(`tldr: ${q(props.tldr)}`);
   }
   lines.push('draft: false', '---', '');
   if (kind === 'posts' && !/^(\*\*)?TL;DR/.test(body.trim())) missing.push('TL;DR first paragraph');

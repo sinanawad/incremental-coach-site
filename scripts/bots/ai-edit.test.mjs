@@ -19,11 +19,13 @@ test('applyEdit fills only empty fields and adds the TL;DR to posts', () => {
   assert.deepEqual(r.notion, { Category: 'technical', Tags: ['embedded-systems', 'hardware'] });
 });
 
-test('applyEdit maps an invalid category and fills excerpt sources, no TL;DR', () => {
+test('applyEdit maps an invalid category and fills excerpt sources; TL;DR goes to frontmatter, not the body', () => {
   const props = { title: 'T', category: 'embedded', tags: ['hardware'], url: 'https://x.org/a' };
   const r = applyEdit('excerpts', props, 'Text.\n', edit);
   assert.equal(r.props.category, 'technical');
   assert.equal(r.props.sourceAuthor, 'Jane Doe');
+  assert.equal(r.props.tldr, 'Point one. Point two.');
+  assert.equal(r.notion.tldr, undefined);
   assert.equal(r.body, 'Text.\n');
   assert.match(r.changes[0], /embedded/);
 });
