@@ -13,7 +13,7 @@ const summary = entry.kind === 'post' ? entry.item.data.description : entry.item
   <div>
     {entry.kind === 'excerpt' && <span class="si-kind">Excerpt · from {entry.item.data.source.site}</span>}
     <h2 class="si-title"><a href={href}>{d.title}</a></h2>
-    {summary && <p class="si-desc">{summary}</p>}
+    {summary && <p class:list={['si-desc', { 'si-tldr': entry.kind === 'excerpt' }]}>{summary}</p>}
     <div class="si-tags">{d.tags.map((t) => <a href={`/tags/${t}/`}>#{t}</a>)}</div>
   </div>
   <Category category={d.category} />
@@ -24,6 +24,7 @@ const summary = entry.kind === 'post' ? entry.item.data.description : entry.item
 .si-title{font-size:24px;letter-spacing:-.02em}
 .si-title a:hover{color:var(--amber)}
 .si-desc{font-family:var(--serif);color:var(--muted);font-size:17px;margin-top:6px;max-width:62ch}
+.si-tldr{font-style:italic;color:#DCE0EA;font-size:18px;margin-top:8px;padding-left:16px;border-left:2px solid var(--lav);max-width:60ch}
 .si-kind{font-size:13px;font-weight:600;color:var(--lav);display:block;margin-bottom:4px}
 .si-tags{margin-top:10px;display:flex;flex-wrap:wrap;gap:12px;font-size:13.5px;color:var(--muted)}
 .si-tags a:hover{color:var(--amber)}
