@@ -1,23 +1,27 @@
 ---
 title: "I gave my mum an AI assistant for Christmas. It caught a scam on day one."
+description: "I gave my 81-year-old mum an AI assistant that warns her about scams gently, in Bulgarian, and tells me about the rest. It caught a loan scam on day one."
 date: 2026-12-24
 category: soft-skills
+tags: [ai-assistants, scams, elder-care, trust]
 draft: false
 ---
 
-My mum is 81 year old. She uses Facebook, always from her Android phone, the way many people her age do, to check on friends and family. She trusts it. And that is exactly the problem: everything that shows up inside Facebook inherits that trust. An ad, a message, a friendly looking offer. If it is on Facebook, it must have passed some check, right?
+**TL;DR:** My mum trusts Facebook, and the scams aimed at her generation borrow that trust. This Christmas I gave her an AI assistant, Gosho, connected to my own, with clear rules: warn her gently and rarely, send non-urgent things to me, and send urgent things to both of us. Unlike monitoring services that turn the parent into the monitored object, an assistant she named and chose keeps her dignity, and it caught a loan scam on day one.
+
+My mum is 81 years old. She uses Facebook, always from her Android phone, the way many people her age do, to check on friends and family. She trusts it. And that is exactly the problem: everything that shows up inside Facebook inherits that trust. An ad, a message, a friendly looking offer. If it is on Facebook, it must have passed some check, right?
 
 It has not. Over the years she has been tricked by ads into installing spam apps more than once. Once she paid for gardening equipment that never arrived. She is not careless and she is not foolish. She does her best, she has learned not to click links, and she still reads some of these messages while deleting them. The scams are just built for her generation, and they arrive inside the one app she trusts.
 
 This Christmas I am visiting my parents, and I tried something new. I gave my mum an AI assistant of her own.
 
-A few months back I convinced her to start using chatgpt to search for things instead of Googling. At least chatgpt will not show her scam links, but that doesn't solve all problems.
+A few months back I convinced her to start using ChatGPT to search for things instead of Googling. At least ChatGPT will not show her scam links, but that doesn't solve all problems.
 
 ## Meet Gosho
 
-I have been using Muse, Meta's personal AI agent, for a while now. In addition to other bot “farms”; grok, dots and my own hosted openmausbot and Hermes. My Muse is called Hugh. He reads my phone notifications, keeps an eye on loose ends, and generally acts like a very organized friend with a computer. So when my mum got hers, she named him Gosho, and the two assistants are connected to each other. Hugh and Gosho can talk. That last part turns out to matter.
+I have been using Muse, Meta's personal AI agent, for a while now. In addition to other bot “farms”: Grok, dots and my own hosted openmausbot and Hermes. My Muse is called Hugh. He reads my phone notifications, keeps an eye on loose ends, and generally acts like a very organized friend with a computer. So when my mum got hers, she named him Gosho, and the two assistants are connected to each other. Hugh and Gosho can talk. That last part turns out to matter.
 
-We set it up together, in Bulgarian, with eventually one major idea: before you tap, install or pay for anything that looks odd, ask Gosho. And we agreed on the rules of engagement, because an assistant that nags  year old woman is worse than no assistant at all.
+We set it up together, in Bulgarian, with eventually one major idea: before you tap, install or pay for anything that looks odd, ask Gosho. And we agreed on the rules of engagement, because an assistant that nags an 81-year-old woman is worse than no assistant at all.
 
 Gosho keeps his proactive messages to a minimum. He only speaks up when something is genuinely harmful, and then gently, in Bulgarian, with a clear "do not tap this, do not install this, do not pay anything until we check it together". Non urgent findings, like a spam app sitting on her phone, do not go to her at all. They come to me, through Hugh, and I'll deal with them when I visit or tell her on our weekly Teams meeting what to do. Urgent warnings also reach me immediately, in my main chat. The goal is trust. If Gosho cries wolf or confuses her, she will stop consulting him, and then we have lost the whole thing.
 
@@ -49,7 +53,7 @@ Some watch identity. They do credit monitoring and identity theft insurance, wit
 
 Some check a suspicious message when asked. They let a senior forward or describe a text, email or link and get a verdict. These seem good, but they depend on the senior remembering to ask, every time, in the moment of maximum confusion.
 
-Some filter one channel. Scan a parent's Gmail and quarantines suspicious mail before they see it. Some block scam calls on a home phone. Carriers offer free call and text screening, and phones have built in spam detection that is getting better.
+Some filter one channel. Some scan a parent's Gmail and quarantine suspicious mail before they see it. Some block scam calls on a home phone. Carriers offer free call and text screening, and phones have built in spam detection that is getting better.
 
 There are even startups aiming at the whole picture, promising call screening, message filtering and a family dashboard.
 
@@ -65,7 +69,7 @@ There is also the trust transfer problem, and I think this is the real pitch to 
 
 I am not naive about the limits. Gosho cannot block ads inside Facebook. He cannot stop her tapping something before he sees it. He can be wrong. The whole thing only works if she actually consults him, which is why the setup matters: do it together, in person, in her language, teach one habit. Ask Gosho and set the rules so the assistant protects without pestering.
 
-But day one already paid for itself. A loan scam arrived, a gentle warning went out in Bulgarian, my mum said thanks, and I found out in time to talk to her about it over Christmas instead of after the fact. That is a good trade. And hopefully it will be a “one stop shop” for any question or query she has. The web in general is not designed for the elederly.
+But day one already paid for itself. A loan scam arrived, a gentle warning went out in Bulgarian, my mum said thanks, and I found out in time to talk to her about it over Christmas instead of after the fact. That is a good trade. And hopefully it will be a “one stop shop” for any question or query she has. The web in general is not designed for the elderly.
 
 If you have a parent like mine, here is my short version. Do not start with a lecture. Start with a helper they can name, one habit they can remember, and rules that respect their dignity. Then let the assistants talk to each other, so you hear about the urgent things and they only hear about the important ones.
 
