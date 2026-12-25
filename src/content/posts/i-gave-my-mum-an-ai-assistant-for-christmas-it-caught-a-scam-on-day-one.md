@@ -4,6 +4,7 @@ description: "I gave my 81-year-old mum an AI assistant that warns her about sca
 date: 2026-12-24
 category: soft-skills
 tags: [ai-assistants, scams, elder-care, trust]
+aiEdited: true
 draft: false
 ---
 
@@ -15,7 +16,7 @@ It has not. Over the years she has been tricked by ads into installing spam apps
 
 This Christmas I am visiting my parents, and I tried something new. I gave my mum an AI assistant of her own.
 
-A few months back I convinced her to start using ChatGPT to search for things instead of Googling. At least ChatGPT will not show her scam links, but that doesn't solve all problems.
+A few months back I convinced her to start using ChatGPT to search for things instead of Googling. My hope was that it would put fewer scam links in front of her. Fewer, not none: [fake shops have turned up in ChatGPT's shopping results too](https://www.ghacks.net/2026/06/10/scammers-are-inserting-fake-retail-sites-into-chatgpt-shopping-results/) (gHacks, June 2026). There is no perfect solution and there is always some risk. But several tools together help more than any one of them, as long as they don't make her anxious about using her phone.
 
 ## Meet Gosho
 
@@ -39,9 +40,9 @@ One more detail I liked. When I worried that Gosho might harass her for an answe
 
 ## This is not a small problem
 
-It is tempting to treat this as a cute family story. The numbers say otherwise. The FTC reported that adults over 60 in the US lost about 3 billion dollars to fraud in 2025, five times the 2020 figure, and that is only what was reported. Their estimate of the true cost, counting unreported losses, runs from about 13 billion to about 120 billion dollars. Fraud that started on social media cost older adults about 750 million dollars in reported losses in 2025, more than any other contact method. And in 2025 people reported more money lost to scams that started on Facebook than on any other social media platform, more than text and email scams combined.
+It is tempting to treat this as a cute family story. The numbers say otherwise. The FTC [reported](https://www.ftc.gov/system/files/ftc_gov/pdf/2026-older-adults-report-10192026.pdf) (October 2026) that adults over 60 in the US lost about 3 billion dollars to fraud in 2025, five times the 2020 figure, and that is only what was reported. Their estimate of the true cost, counting unreported losses, runs from about 13 billion to about 120 billion dollars. Fraud that started on social media cost older adults [about 750 million dollars](https://ppc.land/older-americans-lost-3-billion-to-fraud-in-2025-ftc-tells-congress/) in reported losses in 2025, more than any other contact method. And in 2025 people reported more money lost to scams that started on Facebook than on any other social media platform, and [far more than to text or email scams](https://www.ftc.gov/news-events/news/press-releases/2026/04/new-ftc-data-show-people-have-lost-billions-social-media-scams) (FTC, April 2026).
 
-Read that again from my mum's chair. The place she goes to see her friends is statistically the most expensive place for people her age to be scammed. She trusts Facebook, so she trusts what appears in it. The scammers know this. It is the whole business model.
+Read that again from my mum's chair. Social media, where she goes to see her friends, is where Americans over 60 reported losing the most money to scams. Past 80, [phone calls overtake it](https://www.ftc.gov/system/files/ftc_gov/pdf/2026-older-adults-report-10192026.pdf). She trusts Facebook, so she trusts what appears in it. The scammers know this. It is the whole business model.
 
 ## What else is out there
 
@@ -53,7 +54,7 @@ Some watch identity. They do credit monitoring and identity theft insurance, wit
 
 Some check a suspicious message when asked. They let a senior forward or describe a text, email or link and get a verdict. These seem good, but they depend on the senior remembering to ask, every time, in the moment of maximum confusion.
 
-Some filter one channel. Some scan a parent's Gmail and quarantine suspicious mail before they see it. Some block scam calls on a home phone. Carriers offer free call and text screening, and phones have built in spam detection that is getting better.
+Some filter one channel. Some scan a parent's Gmail and flag suspicious mail. Some block scam calls on a home phone. Carriers offer free call and text screening, and phones have built in spam detection that is getting better.
 
 There are even startups aiming at the whole picture, promising call screening, message filtering and a family dashboard.
 
@@ -63,11 +64,11 @@ Most of these are monitoring services. They watch from outside and alert someone
 
 What we set up is not monitoring. It is also a relationship, or at least the beginning of one. Gosho is hers. She named him. She asked him for help staying safe, in her own words, and she thanked him when he warned her. He speaks her language. He knows the rules we set: minimal proactivity, gentle warnings, non urgent things go to me instead of alarming her, urgent things reach me immediately.
 
-And because our assistants are connected, the family loop closes without either of us being surveilled. Gosho tells Hugh, Hugh tells me. I do not see her messages. I see warnings. There is a difference, and at 81, dignity is not a nice to have. It is the thing that makes her keep using the tool.
+And because our assistants are connected, the family loop closes without me reading her messages. Gosho tells Hugh, Hugh tells me. I do not see her messages. I see warnings. There is a difference, and at 81, dignity is not a nice to have. It is the thing that makes her keep using the tool.
 
 There is also the trust transfer problem, and I think this is the real pitch to Meta. My mum trusts Facebook by default, and everything inside it borrows that trust. That is currently a liability, for her and for Meta. But trust can flow the other way. If the assistant she trusts lives in the same ecosystem as the app she already trusts, then the safety check happens inside the trusted place, at the moment of danger, in her language, from a voice she chose. Families would feel safer about their parents using Facebook and phones, not less. Every adult child I know has the same low level anxiety about a parent and a smartphone. Whoever removes that anxiety earns the family's trust for a decade.
 
-I am not naive about the limits. Gosho cannot block ads inside Facebook. He cannot stop her tapping something before he sees it. He can be wrong. The whole thing only works if she actually consults him, which is why the setup matters: do it together, in person, in her language, teach one habit. Ask Gosho and set the rules so the assistant protects without pestering.
+I am not naive about the limits. Gosho cannot block ads inside Facebook. He cannot stop her tapping something before he sees it. He can be wrong. And to warn her, he has to see her notifications, which means Meta's service sees them too. The whole thing only works if she actually consults him, which is why the setup matters: do it together, in person, in her language, teach one habit. Ask Gosho and set the rules so the assistant protects without pestering.
 
 But day one already paid for itself. A loan scam arrived, a gentle warning went out in Bulgarian, my mum said thanks, and I found out in time to talk to her about it over Christmas instead of after the fact. That is a good trade. And hopefully it will be a “one stop shop” for any question or query she has. The web in general is not designed for the elderly.
 
@@ -77,4 +78,4 @@ Merry Christmas. Go set up your mum's Gosho.
 
 ---
 
-*This post was drafted with the help of AI (Hugh, my Muse assistant), based on a real incident on December 24, 2026. I edited it and the opinions are mine.*
+*Written in collaboration with two AI assistants, and based on a real incident on December 24, 2026. Hugh, my Muse assistant, helped draft it, and Claude helped edit it and check the facts. I edited it too, and the opinions are mine. AI-edited and fact-checked in December 2026.*
